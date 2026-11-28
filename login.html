@@ -113,7 +113,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             localStorage.setItem("token", data.token);
             localStorage.setItem("session_id", data.session_id);
             message.innerText = "Login Successful!";setTimeout(() => {
-    window.location.href = "family-tree.html";
+    window.location.href = "family-tree-testing.html";
 }, 1000);
         } else {
             message.innerText = data.message || "Login failed.";
