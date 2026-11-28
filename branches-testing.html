@@ -60,10 +60,30 @@ const byId=x=>x?members.find(m=>id(m)===x):null;
 const spouseName=m=>{const s=byId(spouse(m));return s?fullName(s):''};
 function comparePeople(a,b){if(female(a)!==female(b))return female(a)?1:-1;return fullName(a).localeCompare(fullName(b),'hi')}
 function childCodes(parentCode){return codes.filter(c=>{const p=c.split('-');return p.length>1&&p.slice(0,-1).join('-')===parentCode}).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}
-function rootsForCode(branchCode){const inCode=members.filter(m=>codeOf(m)===branchCode);return inCode.filter(m=>{const f=byId(father(m)),mo=byId(mother(m));return !(f&&codeOf(f)===branchCode)&&!(mo&&codeOf(mo)===branchCode)}).sort(comparePeople)}
+function hasParentInCode(member,branchCode){
+ const f=byId(father(member)),mo=byId(mother(member));
+ return !!((f&&codeOf(f)===branchCode)||(mo&&codeOf(mo)===branchCode));
+}
+// Spouse ID is used to identify couples; Father ID and Mother ID decide lineage.
+// A son-in-law/daughter-in-law must never become an ancestor/root above the spouse's family.
+function rootsForCode(branchCode){
+ const inCode=members.filter(m=>codeOf(m)===branchCode);
+ return inCode.filter(m=>{
+   if(hasParentInCode(m,branchCode)) return false;
+   const partner=byId(spouse(m));
+   if(partner && codeOf(partner)===branchCode && hasParentInCode(partner,branchCode)) return false;
+   return true;
+ }).sort(comparePeople);
+}
+function coupleLabel(member){
+ const partner=byId(spouse(member));
+ if(!partner) return '';
+ // Show spouse alongside the family member, never as a parent/ancestor.
+ return 'जीवनसाथी: '+fullName(partner);
+}
 function makePerson(m,path=new Set()){
  const box=document.createElement('div');box.className='person';const title=document.createElement('div');title.className='person-name';title.textContent=fullName(m);box.appendChild(title);
- const info=document.createElement('div');info.className='person-info';const sp=spouseName(m);info.textContent='परिवार पहचान संख्या: '+(id(m)||'उपलब्ध नहीं')+(sp?' • जीवनसाथी: '+sp:'');box.appendChild(info);
+ const info=document.createElement('div');info.className='person-info';const sp=coupleLabel(m);info.textContent='परिवार पहचान संख्या: '+(id(m)||'उपलब्ध नहीं')+(sp?' • '+sp:'');box.appendChild(info);
  const thisId=id(m);if(!thisId||path.has(thisId))return box;const next=new Set(path);next.add(thisId);
  const kids=members.filter(k=>(father(k)===thisId||mother(k)===thisId)&&codeOf(k)===codeOf(m)).sort(comparePeople);
  if(kids.length){const wrap=document.createElement('div');wrap.className='person-children';kids.forEach(k=>wrap.appendChild(makePerson(k,next)));box.appendChild(wrap)}return box;
