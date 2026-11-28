@@ -53,52 +53,54 @@ const father=m=>clean(field(m,'Father_ID','Father ID','Father id'));
 const mother=m=>clean(field(m,'Mother_ID','Mother ID','Mother id'));
 const spouse=m=>clean(field(m,'Spouse_ID','Spouse ID','Spouse id'));
 const codeOf=m=>clean(field(m,'Branch_Code','Branch Code','branchCode','branch_code')).toUpperCase();
-// शाखा में वही सदस्य दिखेगा जिसके रिकॉर्ड में Father ID, Mother ID या Spouse ID में से कम-से-कम एक मौजूद हो।
-const hasFamilyLink=m=>!!(father(m)||mother(m)||spouse(m));
 const gender=m=>clean(field(m,'Gender','gender')).toLowerCase();
 const female=m=>['female','f','woman','महिला','स्त्री'].includes(gender(m));
 const fullName=m=>[field(m,'First_Name','First name'),field(m,'Middle_Name','Middle name'),field(m,'Last_Name','Last name')].map(clean).filter(Boolean).join(' ')||'नाम उपलब्ध नहीं';
 const byId=x=>x?members.find(m=>id(m)===x):null;
-const spouseName=m=>{const s=byId(spouse(m));return s?fullName(s):''};
-function comparePeople(a,b){if(female(a)!==female(b))return female(a)?1:-1;return fullName(a).localeCompare(fullName(b),'hi')}
-function childCodes(parentCode){return codes.filter(c=>{const p=c.split('-');return p.length>1&&p.slice(0,-1).join('-')===parentCode}).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}
+const validLink=(m,key)=>{
+ const value=key==='father'?father(m):key==='mother'?mother(m):spouse(m);
+ if(!value || value===id(m)) return false;
+ return !!byId(value);
+};
+// STRICT RULE: no valid Father ID, Mother ID or Spouse ID => never display.
+const hasFamilyLink=m=>validLink(m,'father')||validLink(m,'mother')||validLink(m,'spouse');
+const familyNumber=m=>{const n=(id(m).match(/(\d+)$/)||[])[1];return n?Number(n):-1};
+// Higher Family ID means older. Never sort family members alphabetically.
+function comparePeople(a,b){
+ if(female(a)!==female(b)) return female(a)?1:-1;
+ return familyNumber(b)-familyNumber(a);
+}
+function childCodes(parentCode){
+ return codes.filter(c=>{const p=c.split('-');return p.length>1&&p.slice(0,-1).join('-')===parentCode})
+   .sort((a,b)=>{const an=Number(a.split('-').at(-1)),bn=Number(b.split('-').at(-1));return bn-an});
+}
 function isCodeInBranchFamily(memberCode,branchCode){
- // Exact branch or an ancestor branch code (e.g. B003-04 is above B003-04-02).
  return !!memberCode && (memberCode===branchCode || branchCode.startsWith(memberCode+'-'));
 }
 function parentBelongsToBranch(member,branchCode){
  const f=byId(father(member)),mo=byId(mother(member));
- return !!((f&&isCodeInBranchFamily(codeOf(f),branchCode)) || (mo&&isCodeInBranchFamily(codeOf(mo),branchCode)));
+ return !!((f&&hasFamilyLink(f)&&isCodeInBranchFamily(codeOf(f),branchCode)) ||
+           (mo&&hasFamilyLink(mo)&&isCodeInBranchFamily(codeOf(mo),branchCode)));
 }
 function spouseParentBelongsToBranch(member,branchCode){
  const partner=byId(spouse(member));
- if(!partner) return false;
- // दामाद/बहू की जगह उसके जीवनसाथी के माता-पिता की शाखा तय करेगी।
- return parentBelongsToBranch(partner,branchCode);
+ if(!partner || !hasFamilyLink(partner)) return false;
+ const pf=byId(father(partner)),pm=byId(mother(partner));
+ return !!((pf&&hasFamilyLink(pf)&&isCodeInBranchFamily(codeOf(pf),branchCode)) ||
+           (pm&&hasFamilyLink(pm)&&isCodeInBranchFamily(codeOf(pm),branchCode)));
 }
 function rootsForCode(branchCode){
  const inCode=displayMembers.filter(m=>codeOf(m)===branchCode);
  return inCode.filter(m=>{
-   // अपने पिता/माता की वंश-रेखा में आने वाला व्यक्ति root नहीं है।
    if(parentBelongsToBranch(m,branchCode)) return false;
-   // यदि spouse के माता-पिता इस शाखा में हैं, तो यह सदस्य दामाद/बहू है;
-   // इसे अलग root न बनाकर spouse के साथ दिखाएँ।
    if(spouseParentBelongsToBranch(m,branchCode)) return false;
    return true;
  }).sort(comparePeople);
 }
 function coupleLabel(member){
  const partner=byId(spouse(member));
- if(!partner) return '';
- // Show spouse alongside the family member, never as a parent/ancestor.
+ if(!partner || !hasFamilyLink(partner)) return '';
  return 'जीवनसाथी: '+fullName(partner);
-}
-function makePerson(m,path=new Set()){
- const box=document.createElement('div');box.className='person';const title=document.createElement('div');title.className='person-name';title.textContent=fullName(m);box.appendChild(title);
- const info=document.createElement('div');info.className='person-info';const sp=coupleLabel(m);info.textContent='परिवार पहचान संख्या: '+(id(m)||'उपलब्ध नहीं')+(sp?' • '+sp:'');box.appendChild(info);
- const thisId=id(m);if(!thisId||path.has(thisId))return box;const next=new Set(path);next.add(thisId);
- const kids=displayMembers.filter(k=>(father(k)===thisId||mother(k)===thisId)&&codeOf(k)===codeOf(m)).sort(comparePeople);
- if(kids.length){const wrap=document.createElement('div');wrap.className='person-children';kids.forEach(k=>wrap.appendChild(makePerson(k,next)));box.appendChild(wrap)}return box;
 }
 function makeBranchCard(branchCode,info,isDaughter=false){
  const card=document.createElement('section');card.className='branch-card'+(isDaughter?' daughter':'');card.dataset.code=branchCode;
