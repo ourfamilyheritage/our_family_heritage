@@ -31,7 +31,7 @@ main{max-width:1450px;margin:22px auto;padding:0 14px 40px}.intro{text-align:cen
 <div class="toolbar" id="toolbar"><button id="refreshButton" type="button">परिवार की जानकारी ताज़ा करें</button><button id="expandButton" type="button">सभी शाखाएँ खोलें</button><button id="collapseButton" type="button">सभी शाखाएँ बंद करें</button></div>
 <div id="treeArea" hidden>
 <div class="stats"><div class="stat"><strong id="totalMembers">0</strong><span>कुल परिवार सदस्य</span></div><div class="stat"><strong id="totalCodes">0</strong><span>कुल शाखा कोड</span></div></div>
-<p class="note">हर शाखा में पिता और माता के Family ID से रिश्तों की पहचान होगी। किसी शाखा की अगली पीढ़ियाँ देखने के लिए “शाखा खोलें” दबाएँ।</p>
+<p class="note">शाखा में स्थान पिता और माता के Family ID से तय होगा। Spouse ID से जीवनसाथी के माता-पिता की शाखा मिलाई जाएगी, ताकि दामाद/बहू गलत स्थान पर न आएँ।</p>
 <section class="ancestor"><h3>श्री रघुनाथमलजी कोटेचा</h3><p>परिवार के मूल पूर्वज। इनके दो पुत्र — श्री ताराचंदजी कोटेचा और श्री लालचंदजी कोटेचा।</p></section>
 <div class="two-sons"><section class="son-card"><h3>श्री ताराचंदजी कोटेचा</h3><p>श्री रघुनाथमलजी कोटेचा के प्रथम पुत्र। इनका अल्पायु में निधन हो गया था।</p></section><section class="son-card"><h3>श्री लालचंदजी कोटेचा</h3><p>श्री रघुनाथमलजी कोटेचा के द्वितीय पुत्र। इनसे परिवार की मुख्य वंश-परंपरा आगे चली।</p></section></div>
 <div class="connector"></div><section class="mainline"><h3>श्री लालचंदजी कोटेचा की मुख्य वंश परंपरा</h3><p>पहले पाँच पुत्रों की शाखाएँ और उसके बाद पाँच पुत्रियों के परिवार-संबंध। नए सदस्य डेटाबेस में जुड़ते ही अपने Branch Code और पारिवारिक रिश्तों के अनुसार यहाँ दिखाई देंगे।</p></section>
@@ -44,7 +44,7 @@ main{max-width:1450px;margin:22px auto;padding:0 14px 40px}.intro{text-align:cen
 const API_URL='https://ofh-family-testing.disha0806.workers.dev';
 const SON_BRANCHES=[{code:'B001',name:'श्री मूलचंदजी'},{code:'B002',name:'श्री मोतीलालजी'},{code:'B003',name:'श्री हीरालालजी'},{code:'B004',name:'श्री सोभागमलजी'},{code:'B005',name:'श्री माणकचंदजी'}];
 const DAUGHTER_BRANCHES=[{code:'B006',name:'श्रीमती सोनाबाई'},{code:'B007',name:'श्रीमती छोटीबाई'},{code:'B008',name:'श्रीमती रंगाबाई'},{code:'B009',name:'श्रीमती मीराबाई'},{code:'B010',name:'श्रीमती निर्मलाबाई'}];
-let members=[],codes=[],expanded=new Set();
+let members=[],displayMembers=[],codes=[],expanded=new Set();
 const clean=v=>String(v??'').trim();
 const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function field(o,...names){if(!o)return'';const keys=Object.keys(o);for(const n of names){const k=keys.find(x=>norm(x)===norm(n));if(k&&o[k]!==null&&o[k]!==undefined)return o[k]}return''}
@@ -53,6 +53,8 @@ const father=m=>clean(field(m,'Father_ID','Father ID','Father id'));
 const mother=m=>clean(field(m,'Mother_ID','Mother ID','Mother id'));
 const spouse=m=>clean(field(m,'Spouse_ID','Spouse ID','Spouse id'));
 const codeOf=m=>clean(field(m,'Branch_Code','Branch Code','branchCode','branch_code')).toUpperCase();
+// शाखा में वही सदस्य दिखेगा जिसके रिकॉर्ड में Father ID, Mother ID या Spouse ID में से कम-से-कम एक मौजूद हो।
+const hasFamilyLink=m=>!!(father(m)||mother(m)||spouse(m));
 const gender=m=>clean(field(m,'Gender','gender')).toLowerCase();
 const female=m=>['female','f','woman','महिला','स्त्री'].includes(gender(m));
 const fullName=m=>[field(m,'First_Name','First name'),field(m,'Middle_Name','Middle name'),field(m,'Last_Name','Last name')].map(clean).filter(Boolean).join(' ')||'नाम उपलब्ध नहीं';
@@ -60,18 +62,28 @@ const byId=x=>x?members.find(m=>id(m)===x):null;
 const spouseName=m=>{const s=byId(spouse(m));return s?fullName(s):''};
 function comparePeople(a,b){if(female(a)!==female(b))return female(a)?1:-1;return fullName(a).localeCompare(fullName(b),'hi')}
 function childCodes(parentCode){return codes.filter(c=>{const p=c.split('-');return p.length>1&&p.slice(0,-1).join('-')===parentCode}).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}
-function hasParentInCode(member,branchCode){
- const f=byId(father(member)),mo=byId(mother(member));
- return !!((f&&codeOf(f)===branchCode)||(mo&&codeOf(mo)===branchCode));
+function isCodeInBranchFamily(memberCode,branchCode){
+ // Exact branch or an ancestor branch code (e.g. B003-04 is above B003-04-02).
+ return !!memberCode && (memberCode===branchCode || branchCode.startsWith(memberCode+'-'));
 }
-// Spouse ID is used to identify couples; Father ID and Mother ID decide lineage.
-// A son-in-law/daughter-in-law must never become an ancestor/root above the spouse's family.
+function parentBelongsToBranch(member,branchCode){
+ const f=byId(father(member)),mo=byId(mother(member));
+ return !!((f&&isCodeInBranchFamily(codeOf(f),branchCode)) || (mo&&isCodeInBranchFamily(codeOf(mo),branchCode)));
+}
+function spouseParentBelongsToBranch(member,branchCode){
+ const partner=byId(spouse(member));
+ if(!partner) return false;
+ // दामाद/बहू की जगह उसके जीवनसाथी के माता-पिता की शाखा तय करेगी।
+ return parentBelongsToBranch(partner,branchCode);
+}
 function rootsForCode(branchCode){
- const inCode=members.filter(m=>codeOf(m)===branchCode);
+ const inCode=displayMembers.filter(m=>codeOf(m)===branchCode);
  return inCode.filter(m=>{
-   if(hasParentInCode(m,branchCode)) return false;
-   const partner=byId(spouse(m));
-   if(partner && codeOf(partner)===branchCode && hasParentInCode(partner,branchCode)) return false;
+   // अपने पिता/माता की वंश-रेखा में आने वाला व्यक्ति root नहीं है।
+   if(parentBelongsToBranch(m,branchCode)) return false;
+   // यदि spouse के माता-पिता इस शाखा में हैं, तो यह सदस्य दामाद/बहू है;
+   // इसे अलग root न बनाकर spouse के साथ दिखाएँ।
+   if(spouseParentBelongsToBranch(m,branchCode)) return false;
    return true;
  }).sort(comparePeople);
 }
@@ -85,13 +97,13 @@ function makePerson(m,path=new Set()){
  const box=document.createElement('div');box.className='person';const title=document.createElement('div');title.className='person-name';title.textContent=fullName(m);box.appendChild(title);
  const info=document.createElement('div');info.className='person-info';const sp=coupleLabel(m);info.textContent='परिवार पहचान संख्या: '+(id(m)||'उपलब्ध नहीं')+(sp?' • '+sp:'');box.appendChild(info);
  const thisId=id(m);if(!thisId||path.has(thisId))return box;const next=new Set(path);next.add(thisId);
- const kids=members.filter(k=>(father(k)===thisId||mother(k)===thisId)&&codeOf(k)===codeOf(m)).sort(comparePeople);
+ const kids=displayMembers.filter(k=>(father(k)===thisId||mother(k)===thisId)&&codeOf(k)===codeOf(m)).sort(comparePeople);
  if(kids.length){const wrap=document.createElement('div');wrap.className='person-children';kids.forEach(k=>wrap.appendChild(makePerson(k,next)));box.appendChild(wrap)}return box;
 }
 function makeBranchCard(branchCode,info,isDaughter=false){
  const card=document.createElement('section');card.className='branch-card'+(isDaughter?' daughter':'');card.dataset.code=branchCode;
  const head=document.createElement('div');head.className='branch-head';const h=document.createElement('h4');h.textContent=info.name;const badge=document.createElement('span');badge.className='code';badge.textContent=branchCode;head.append(h,badge);card.appendChild(head);
- const people=members.filter(m=>codeOf(m)===branchCode);const meta=document.createElement('div');meta.className='branch-meta';meta.textContent='इस शाखा में कुल सदस्य: '+people.length;card.appendChild(meta);
+ const people=displayMembers.filter(m=>codeOf(m)===branchCode);const meta=document.createElement('div');meta.className='branch-meta';meta.textContent='इस शाखा में कुल सदस्य: '+people.length;card.appendChild(meta);
  const roots=rootsForCode(branchCode);const content=document.createElement('div');content.className='branch-content';content.hidden=!expanded.has(branchCode);
  if(roots.length){roots.forEach(r=>content.appendChild(makePerson(r)))}else if(people.length){const warn=document.createElement('div');warn.className='empty';warn.textContent='सदस्य रिकॉर्ड मिले हैं, लेकिन इस शाखा के मूल सदस्य का संबंध Father ID / Mother ID से निर्धारित नहीं हो पाया। रिकॉर्ड के रिश्ते जाँचें।';content.appendChild(warn)}else{const empty=document.createElement('div');empty.className='empty';empty.textContent='इस शाखा में अभी कोई सदस्य रिकॉर्ड उपलब्ध नहीं है।';content.appendChild(empty)}
  const subs=childCodes(branchCode);subs.forEach(sub=>{const subRoots=rootsForCode(sub);const subName=subRoots.length?fullName(subRoots[0]):'आगे की उपशाखा';content.appendChild(makeBranchCard(sub,{name:subName},false))});
@@ -102,7 +114,7 @@ function render(){const sons=document.getElementById('sonsTree'),daughters=docum
 }
 function extract(payload){if(Array.isArray(payload))return payload;for(const k of ['members','data','results','result']){if(Array.isArray(payload?.[k]))return payload[k];if(Array.isArray(payload?.[k]?.members))return payload[k].members}return null}
 async function loadMembers(){const status=document.getElementById('status'),token=localStorage.getItem('token');if(!token){status.textContent='लॉगिन आवश्यक है। लॉगिन पेज पर भेजा जा रहा है...';setTimeout(()=>location.href='login.html',800);return}status.textContent='टेस्टिंग डेटाबेस से परिवार की जानकारी प्राप्त की जा रही है...';document.getElementById('treeArea').hidden=true;document.getElementById('toolbar').style.display='none';
- try{const response=await fetch(API_URL+'/api/members',{method:'GET',headers:{'Authorization':'Bearer '+token,'Accept':'application/json'}});if(response.status===401||response.status===403){localStorage.removeItem('token');status.textContent='आपका लॉगिन सत्र समाप्त हो गया है। कृपया दोबारा लॉगिन करें।';setTimeout(()=>location.href='login.html',1200);return}if(!response.ok)throw new Error('सर्वर त्रुटि: '+response.status);const payload=await response.json(),data=extract(payload);if(!data)throw new Error('डेटाबेस से सदस्यों की सूची सही रूप में नहीं मिली।');members=data;codes=[...new Set(members.map(codeOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));document.getElementById('totalMembers').textContent=members.length;document.getElementById('totalCodes').textContent=codes.length;render();document.getElementById('treeArea').hidden=false;document.getElementById('toolbar').style.display='flex';status.textContent='परिवार की जानकारी टेस्टिंग डेटाबेस से सफलतापूर्वक प्राप्त हुई।'}catch(e){status.replaceChildren();const box=document.createElement('div');box.className='error';box.textContent='परिवार की जानकारी लोड नहीं हो सकी: '+e.message;status.appendChild(box)}}
+ try{const response=await fetch(API_URL+'/api/members',{method:'GET',headers:{'Authorization':'Bearer '+token,'Accept':'application/json'}});if(response.status===401||response.status===403){localStorage.removeItem('token');status.textContent='आपका लॉगिन सत्र समाप्त हो गया है। कृपया दोबारा लॉगिन करें।';setTimeout(()=>location.href='login.html',1200);return}if(!response.ok)throw new Error('सर्वर त्रुटि: '+response.status);const payload=await response.json(),data=extract(payload);if(!data)throw new Error('डेटाबेस से सदस्यों की सूची सही रूप में नहीं मिली।');members=data;displayMembers=members.filter(hasFamilyLink);codes=[...new Set(displayMembers.map(codeOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));document.getElementById('totalMembers').textContent=displayMembers.length;document.getElementById('totalCodes').textContent=codes.length;render();document.getElementById('treeArea').hidden=false;document.getElementById('toolbar').style.display='flex';status.textContent='परिवार की जानकारी टेस्टिंग डेटाबेस से सफलतापूर्वक प्राप्त हुई।'}catch(e){status.replaceChildren();const box=document.createElement('div');box.className='error';box.textContent='परिवार की जानकारी लोड नहीं हो सकी: '+e.message;status.appendChild(box)}}
 function setAll(open){expanded.clear();if(open)codes.forEach(c=>expanded.add(c));render();document.querySelectorAll('.branch-content').forEach(el=>el.hidden=!open);document.querySelectorAll('.branch-card > .toggle').forEach(b=>b.textContent=open?'शाखा बंद करें':'शाखा खोलें')}
 async function logout(){const token=localStorage.getItem('token');if(token){try{await fetch(API_URL+'/api/logout',{method:'POST',headers:{'Authorization':'Bearer '+token}})}catch(e){}}localStorage.removeItem('token');location.href='login.html'}
 document.getElementById('refreshButton').addEventListener('click',()=>{expanded.clear();loadMembers()});document.getElementById('expandButton').addEventListener('click',()=>setAll(true));document.getElementById('collapseButton').addEventListener('click',()=>setAll(false));document.getElementById('logoutLink').addEventListener('click',e=>{e.preventDefault();logout()});loadMembers();
