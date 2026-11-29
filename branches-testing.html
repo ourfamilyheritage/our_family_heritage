@@ -8,7 +8,7 @@
 <style>
 :root{--forest:#173e2c;--green:#2f6840;--gold:#c69a45;--rose:#946957;--cream:#f7f3e9;--paper:#fffefa;--ink:#203329;--muted:#526457;--line:#d9dfd2;--soft:#edf3e9}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;font-size:18px;font-weight:700;line-height:1.65}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;font-size:19px;font-weight:800;line-height:1.7}
 header{background:linear-gradient(125deg,#123725,#47764b);color:#fff;padding:28px 16px;text-align:center}
 header h1{font-family:Georgia,serif;font-size:clamp(30px,4.5vw,44px);font-weight:800;margin:0 0 7px}
 header p{font-size:17px;font-weight:700;font-style:italic;color:#f0f2e9;margin:0}
@@ -64,20 +64,20 @@ main{max-width:1500px;margin:28px auto;padding:0 18px 50px}
 .member-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
 .detail-button,.toggle{border:0;border-radius:20px;background:#e5eee1;color:#254d32;padding:8px 13px;font-size:14px;font-weight:900;cursor:pointer}
 .detail-button:hover,.toggle:hover{background:#d4e3ce}
-.member-details{display:none;margin-top:9px;padding:13px;background:#f0f5ed;border:1px solid #dce7d6;border-radius:10px;font-size:15px;font-weight:800;line-height:1.8;overflow-wrap:anywhere}
+.member-details{display:none;margin-top:9px;padding:15px;background:#f0f5ed;border:1px solid #dce7d6;border-radius:10px;font-size:17px;font-weight:900;line-height:1.9;overflow-wrap:anywhere}
 .member-details.open{display:block}
 .member-photo{display:block;width:100px;height:100px;object-fit:cover;border-radius:12px;margin-top:9px;border:2px solid var(--line)}
 .toggle{margin-top:10px}
 .children{margin:12px 0 0 9px;padding-left:15px;border-left:3px solid #dfd0a9;display:grid;gap:11px}
 .children[hidden]{display:none}
-.admin-panel{margin-top:11px;padding:12px;background:#f0f5ed;border:2px dashed #93aa8e;border-radius:11px;font-size:14px;font-weight:800}
-.admin-panel-title{font-size:15px;font-weight:900;color:#214b35;margin-bottom:7px}
-.admin-panel label{display:inline-flex;align-items:center;gap:7px;margin:5px 12px 5px 0;font-size:14px;font-weight:900}
-.admin-panel input[type=checkbox]{width:19px;height:19px}
+.admin-panel{margin-top:13px;padding:15px;background:#f0f5ed;border:2px dashed #668b62;border-radius:12px;font-size:16px;font-weight:900}
+.admin-panel-title{font-size:18px;font-weight:900;color:#214b35;margin-bottom:9px}
+.admin-panel label{display:inline-flex;align-items:center;gap:9px;margin:7px 14px 7px 0;font-size:17px;font-weight:900}
+.admin-panel input[type=checkbox]{width:23px;height:23px;accent-color:#2f6840}
 .admin-panel input[type=number],.admin-panel input[type=text]{font-size:15px;font-weight:800;padding:7px;border:1px solid #bdcbb8;border-radius:7px;background:#fff}
 .admin-panel input[type=number]{width:85px}
 .admin-panel input[type=text]{width:135px}
-.admin-hint{color:#526457;margin-top:6px;font-size:13px;font-weight:800;line-height:1.6}
+.admin-hint{color:#526457;margin-top:8px;font-size:15px;font-weight:900;line-height:1.7}
 .empty,.error{padding:15px;text-align:center;font-size:16px;font-weight:800;line-height:1.7;background:#fff;border:1px solid var(--line);border-radius:10px}
 .error{color:#812c24;background:#fff4f1;border-color:#e8c6bf}
 footer{background:#244d30;color:#fff;text-align:center;padding:20px;font-size:15px;font-weight:800}
@@ -107,7 +107,6 @@ footer{background:#244d30;color:#fff;text-align:center;padding:20px;font-size:15
 <div class="stat"><strong id="mainBranches">10</strong><span>Main Branches</span></div>
 <div class="stat"><strong id="branchCodes">—</strong><span>Branch Codes</span></div>
 </div>
-<p class="legend">Admin और Editor प्रत्येक सदस्य का Display Branch Code, Display Order और Show/Hide बदल सकते हैं। ये बदलाव केवल इस Testing Branches पेज पर लागू होंगे। मूल Family Tree, रिश्ते और members table का Branch_Code नहीं बदलेगा। सभी सदस्य परिवार की जानकारी देख सकते हैं; बदलाव केवल Admin/Editor कर सकते हैं।</p>
 
 <section id="treeArea" hidden>
 <section class="root-card" id="rootCard">
@@ -202,11 +201,24 @@ function sortPeople(a,b){
  return fullName(a).localeCompare(fullName(b),'en');
 }
 function roleFromStorage(){
- for(const k of ['role','userRole','user_role','currentRole','current_role','ofh_role']){
-  const v=clean(localStorage.getItem(k)).toLowerCase();if(v==='admin'||v==='editor')return v;
+ const roleKeys=['role','userRole','user_role','currentRole','current_role','ofh_role','ofhRole','loginRole','accountRole'];
+ for(const k of roleKeys){
+  const v=clean(localStorage.getItem(k)).toLowerCase();
+  if(v==='admin'||v==='editor')return v;
  }
- for(const k of ['user','currentUser','loggedInUser','userData']){
-  try{const o=JSON.parse(localStorage.getItem(k)||'null');const r=clean(o?.role||o?.Role).toLowerCase();if(r==='admin'||r==='editor')return r}catch(e){}
+ const objectKeys=['user','currentUser','loggedInUser','userData','current_user','ofh_user','loginData','authUser'];
+ for(const k of objectKeys){
+  try{const o=JSON.parse(localStorage.getItem(k)||'null');const r=clean(o?.role||o?.Role||o?.user?.role||o?.data?.role).toLowerCase();if(r==='admin'||r==='editor')return r}catch(e){}
+ }
+ // Some login versions store the complete response under a differently named key.
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i)||'';
+  if(!/(user|role|login|auth|session)/i.test(key))continue;
+  const raw=localStorage.getItem(key)||'';
+  if(raw.length>12000)continue;
+  try{const o=JSON.parse(raw);const r=clean(o?.role||o?.Role||o?.user?.role||o?.data?.role).toLowerCase();if(r==='admin'||r==='editor')return r}catch(e){
+   const r=raw.trim().toLowerCase();if(r==='admin'||r==='editor')return r;
+  }
  }
  return'';
 }
@@ -249,15 +261,15 @@ function makeAdminPanel(m){
  if(!m)return document.createElement('div');
  const panel=document.createElement('div');panel.className='admin-panel';panel.dataset.familyId=familyId(m);
  const setting=getSetting(familyId(m));
- const title=document.createElement('div');title.className='admin-panel-title';title.textContent='Admin / Editor Display Controls';panel.appendChild(title);
+ const title=document.createElement('div');title.className='admin-panel-title';title.textContent='Admin / Editor Controls';panel.appendChild(title);
  const showLabel=document.createElement('label'),show=document.createElement('input');
- show.type='checkbox';show.checked=isVisible(m);show.dataset.field='visible';
- showLabel.append(show,document.createTextNode(' इस सदस्य को Branches page पर दिखाएँ'));panel.appendChild(showLabel);
+ show.type='checkbox';show.checked=!isVisible(m);show.dataset.field='hidden';
+ showLabel.append(show,document.createTextNode(' इस सदस्य को Branches page से Hide करें'));panel.appendChild(showLabel);
  const orderLabel=document.createElement('label');orderLabel.append('Display Order ');
  const order=document.createElement('input');order.type='number';order.min='1';order.step='1';order.value=setting.display_order??'';order.placeholder='Auto';order.dataset.field='order';orderLabel.appendChild(order);panel.appendChild(orderLabel);
  const codeLabel=document.createElement('label');codeLabel.append('Display Branch Code ');
  const code=document.createElement('input');code.type='text';code.value=setting.display_branch_code||'';code.placeholder=branchCode(m)||'Enter code';code.dataset.field='code';codeLabel.appendChild(code);panel.appendChild(codeLabel);
- const hint=document.createElement('div');hint.className='admin-hint';hint.textContent='Display Branch Code बदलने से यह सदस्य इस पेज पर चुनी हुई शाखा में दिखेगा। खाली छोड़ने पर मूल Branch_Code लागू रहेगा। मूल database Branch_Code और रिश्ते नहीं बदलेंगे।';panel.appendChild(hint);
+ const hint=document.createElement('div');hint.className='admin-hint';hint.textContent='यह नियंत्रण केवल Admin/Editor को दिखता है। Hide करने पर यह सदस्य सामान्य परिवार सदस्यों के Branches पेज पर नहीं दिखेगा। Display Branch Code और Order भी केवल इसी Testing पेज की प्रस्तुति बदलते हैं।';panel.appendChild(hint);
  return panel;
 }
 function makeMemberDetails(m){
@@ -367,10 +379,10 @@ function collectChanges(){
  const rows=[];
  document.querySelectorAll('.admin-panel').forEach(panel=>{
   const id=panel.dataset.familyId;if(!id)return;
-  const visible=panel.querySelector('[data-field="visible"]').checked;
+  const hidden=panel.querySelector('[data-field="hidden"]').checked;
   const orderRaw=panel.querySelector('[data-field="order"]').value.trim();
   const codeRaw=panel.querySelector('[data-field="code"]').value.trim();
-  rows.push({family_id:id,is_visible:visible,display_order:orderRaw===''?null:Number(orderRaw),display_branch_code:codeRaw||null});
+  rows.push({family_id:id,is_visible:!hidden,display_order:orderRaw===''?null:Number(orderRaw),display_branch_code:codeRaw||null});
  });
  return rows;
 }
