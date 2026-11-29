@@ -6,20 +6,82 @@
 <meta name="theme-color" content="#214b35">
 <title>Family Branches Testing | Kotecha Family Heritage</title>
 <style>
-:root{--forest:#214b35;--green:#356b42;--gold:#c69a45;--rose:#986b5b;--cream:#f7f4eb;--paper:#fffefa;--ink:#26352b;--muted:#68766b;--line:#e5e0d2}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
-header{background:linear-gradient(125deg,#183d2b,#47764b);color:#fff;padding:24px 15px;text-align:center}header h1{font-size:clamp(25px,4vw,36px);margin:0 0 7px}header p{font-size:14px;font-style:italic;color:#e5eadf;margin:0}
-nav{background:#244d30;display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding:10px}nav a{color:#fff;text-decoration:none;font-size:13px;padding:8px 11px;border-radius:20px}nav a:hover,nav a.active{background:#ffffff25}
-main{max-width:1450px;margin:25px auto;padding:0 16px 45px}.intro{text-align:center}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:#987437;text-transform:uppercase}.intro h2{font-family:Georgia,serif;font-size:clamp(28px,4vw,40px);color:var(--forest);margin:9px 0}.intro p{max-width:950px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.7}
-#status{text-align:center;padding:13px;margin:10px auto;color:var(--forest);font-size:14px;line-height:1.6}.toolbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0}.toolbar button,.save-btn{border:0;border-radius:22px;padding:10px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}.toolbar button:hover,.save-btn:hover{background:var(--forest)}
-.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:17px 0}.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 20px;min-width:135px;text-align:center}.stat strong{display:block;font-size:23px;color:var(--forest)}.stat span{font-size:11px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
-.legend{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 18px}.root-card{max-width:1100px;margin:auto;background:linear-gradient(135deg,#173e2c,#356b42);color:#fff;border:2px solid #c6a15c;border-radius:18px;padding:22px 16px;text-align:center;box-shadow:0 8px 22px #1d3b2818}.root-card .small{font-size:10px;font-weight:800;letter-spacing:2px;color:#e6c982;text-transform:uppercase}.root-card h3{font-family:Georgia,serif;font-size:clamp(22px,3vw,30px);margin:8px 0}.root-card p{font-size:13px;line-height:1.6;color:#e4eee5;margin:0}.root-connector{height:25px;width:2px;background:#c7b47e;margin:auto}
-.root-children{display:grid;grid-template-columns:minmax(210px,.48fr) minmax(0,1.52fr);gap:20px;align-items:start;position:relative;padding-top:18px}.root-children:before{content:"";position:absolute;top:0;left:12%;right:25%;height:2px;background:#c7b47e}.root-branch{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;box-shadow:0 5px 18px #203b2510;position:relative;min-width:0}.root-branch:before{content:"";position:absolute;width:2px;height:18px;background:#c7b47e;top:-19px;left:50%}.tarachandji{grid-column:1;grid-row:1;padding:16px 14px;background:#fdfcf8;border-top-width:3px}.lalchandji{grid-column:2;grid-row:1;padding:21px 18px;border-top-width:7px;box-shadow:0 9px 26px #203b2518}.branch-heading{display:flex;gap:10px;align-items:flex-start}.badge{flex:none;background:#edf3e9;color:var(--forest);font-size:10px;font-weight:800;line-height:1.4;padding:7px 8px;border-radius:8px}.branch-heading h4{font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);margin:1px 0 6px;color:var(--forest);line-height:1.25}.tarachandji .branch-heading h4{font-size:18px}.branch-heading p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}.branch-meta{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;color:var(--muted);font-size:11px;line-height:1.5}
-.group-label{text-align:left;font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#987437;margin:19px 0 9px}.branch-list{display:grid;gap:10px}.branch-card{background:#fcfbf7;border:1px solid #e9e3d5;border-radius:12px;padding:12px;min-width:0}.branch-card.main-branch{border-left:5px solid var(--gold);background:#fffefa}.branch-card.daughter{border-left-color:var(--rose);background:#fdfbf7}.branch-top{display:flex;justify-content:space-between;gap:9px;align-items:flex-start}.branch-title{min-width:0}.branch-title h5{font-family:Georgia,serif;font-size:16px;color:#2c5339;margin:1px 0 4px;line-height:1.4;overflow-wrap:anywhere}.branch-sub{font-size:11px;line-height:1.5;color:var(--muted)}.code{flex:none;font-size:10px;font-weight:800;color:#8a6a2e;background:#f5eedf;border-radius:6px;padding:5px 7px;white-space:nowrap}
-.member-line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px;margin-top:7px;background:#fff;border:1px solid #eee8db;border-radius:8px;font-size:12px;line-height:1.5}.member-main{min-width:0}.member-name{font-weight:700;color:#344d39;overflow-wrap:anywhere}.member-id{font-size:10px;color:#8a8a7d;white-space:nowrap}.member-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.detail-button{border:0;border-radius:16px;background:#e9f0e5;color:#31583b;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer}.member-details{display:none;margin-top:8px;padding:10px;background:#f1f5ed;border-radius:8px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.member-details.open{display:block}.member-photo{display:block;width:82px;height:82px;object-fit:cover;border-radius:9px;margin-top:8px;border:1px solid var(--line)}
-.toggle{border:0;border-radius:20px;padding:7px 12px;background:#e9f0e5;color:#31583b;margin:8px 0 0;font-size:11px;font-weight:700;cursor:pointer}.toggle:hover{background:#dce8d7}.children{margin:10px 0 0 8px;padding-left:13px;border-left:2px solid #e5d8b9;display:grid;gap:9px}.children[hidden]{display:none}
-.admin-panel{margin-top:8px;padding:9px;background:#f0f4ed;border:1px dashed #9aaf95;border-radius:9px;font-size:11px}.admin-panel label{display:inline-flex;align-items:center;gap:5px;margin:4px 9px 4px 0}.admin-panel input[type=number]{width:66px;padding:5px;border:1px solid #cbd5c6;border-radius:5px}.admin-panel input[type=text]{width:100px;padding:5px;border:1px solid #cbd5c6;border-radius:5px}.admin-hint{color:#68766b;margin-top:5px;line-height:1.5}.empty{padding:13px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:9px}.error{max-width:950px;margin:10px auto;padding:13px;text-align:center;color:#812c24;background:#fff4f1;border:1px solid #e8c6bf;border-radius:10px;line-height:1.6}footer{background:#244d30;color:#e5eadf;text-align:center;padding:17px;font-size:12px}
-@media(max-width:760px){main{padding:0 11px 35px}.root-children{grid-template-columns:1fr;gap:16px;padding-top:0}.root-children:before,.root-branch:before{display:none}.tarachandji,.lalchandji{grid-column:1;grid-row:auto}.tarachandji{max-width:430px;margin:auto;width:100%}.lalchandji{padding:17px 12px}.branch-heading{flex-wrap:wrap}.member-line{align-items:flex-start;flex-direction:column}.member-id{white-space:normal}.stat{min-width:120px}}
+:root{--forest:#173e2c;--green:#2f6840;--gold:#c69a45;--rose:#946957;--cream:#f7f3e9;--paper:#fffefa;--ink:#203329;--muted:#526457;--line:#d9dfd2;--soft:#edf3e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;font-size:18px;font-weight:700;line-height:1.65}
+header{background:linear-gradient(125deg,#123725,#47764b);color:#fff;padding:28px 16px;text-align:center}
+header h1{font-family:Georgia,serif;font-size:clamp(30px,4.5vw,44px);font-weight:800;margin:0 0 7px}
+header p{font-size:17px;font-weight:700;font-style:italic;color:#f0f2e9;margin:0}
+nav{background:#244d30;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:12px}
+nav a{color:#fff;text-decoration:none;font-size:16px;font-weight:800;padding:9px 13px;border-radius:22px}
+nav a:hover,nav a.active{background:#ffffff28}
+main{max-width:1500px;margin:28px auto;padding:0 18px 50px}
+.intro{text-align:center}
+.eyebrow{font-size:14px;font-weight:900;letter-spacing:2px;color:#8b682e;text-transform:uppercase}
+.intro h2{font-family:Georgia,serif;font-size:clamp(34px,4.8vw,48px);font-weight:900;color:var(--forest);margin:10px 0}
+.intro p{max-width:1150px;margin:0 auto;color:var(--muted);font-size:19px;font-weight:800;line-height:1.8}
+#status{text-align:center;padding:15px;margin:12px auto;color:var(--forest);font-size:17px;font-weight:800;line-height:1.7}
+.toolbar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:17px 0}
+.toolbar button,.save-btn{border:0;border-radius:24px;padding:12px 19px;background:var(--green);color:white;font-size:16px;font-weight:900;cursor:pointer}
+.toolbar button:hover,.save-btn:hover{background:var(--forest)}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.stat{background:var(--paper);border:2px solid var(--line);border-radius:15px;padding:13px 23px;min-width:155px;text-align:center;box-shadow:0 4px 13px #203b2510}
+.stat strong{display:block;font-size:30px;font-weight:900;color:var(--forest)}
+.stat span{font-size:14px;font-weight:900;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.legend{text-align:center;color:var(--muted);font-size:16px;font-weight:800;line-height:1.8;margin:0 0 22px}
+.root-card{max-width:1250px;margin:0 auto 24px;background:linear-gradient(135deg,#123b29,#347044);color:#fff;border:3px solid #c6a15c;border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 10px 28px #1d3b2820}
+.root-card .small{font-size:14px;font-weight:900;letter-spacing:2px;color:#f0d48c;text-transform:uppercase}
+.root-card h3{font-family:Georgia,serif;font-size:clamp(30px,4vw,42px);font-weight:900;margin:8px 0}
+.root-card .root-desc{font-size:19px;font-weight:800;line-height:1.8;color:#f0f5ed;margin:0 auto;max-width:1000px}
+.root-details{margin:17px auto 0;max-width:1000px;padding:15px 18px;background:#ffffff17;border:1px solid #ffffff55;border-radius:13px;text-align:left;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px}
+.root-details div{font-size:16px;font-weight:800;color:#fff;overflow-wrap:anywhere}
+.root-connector{height:27px;width:3px;background:#c7b47e;margin:-24px auto 0}
+.sons-row{display:grid;grid-template-columns:minmax(220px,.55fr) minmax(0,1.45fr);gap:20px;align-items:stretch;margin-top:24px}
+.son-card{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--gold);border-radius:18px;padding:20px;box-shadow:0 7px 22px #203b2510;min-width:0}
+.son-card.tara{max-width:460px;justify-self:stretch;align-self:start;background:#fbfcf8;border-top-color:#9ba98d}
+.son-card.lal{border-top:9px solid var(--gold);padding:25px;box-shadow:0 10px 28px #203b2518}
+.son-kicker{font-size:14px;font-weight:900;letter-spacing:1px;color:#82642e;text-transform:uppercase;margin-bottom:7px}
+.son-card h4{font-family:Georgia,serif;font-size:clamp(23px,2.6vw,32px);font-weight:900;color:var(--forest);line-height:1.35;margin:0 0 9px}
+.son-card.tara h4{font-size:23px}
+.son-card p{font-size:17px;font-weight:800;line-height:1.75;color:var(--muted);margin:5px 0}
+.tara-note{display:inline-block;background:#f2eee2;color:#634c2c;border-radius:9px;padding:8px 12px;margin-top:8px;font-size:17px;font-weight:900}
+.person-facts{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.person-facts div{font-size:15px;font-weight:800;color:#485b4b;overflow-wrap:anywhere}
+.section-title{font-family:Georgia,serif;font-size:25px;font-weight:900;letter-spacing:.5px;color:#795b27;margin:25px 0 12px;padding-bottom:8px;border-bottom:2px solid #e6dcc4}
+.branch-list{display:grid;gap:13px}
+.branch-card{background:#fffefa;border:2px solid #e1e4d9;border-radius:15px;padding:16px;min-width:0;box-shadow:0 4px 13px #203b2509}
+.branch-card.main-branch{border-left:7px solid var(--gold);background:#fffefa}
+.branch-card.daughter{border-left-color:var(--rose);background:#fdfbf7}
+.branch-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.branch-title{min-width:0}
+.branch-title h5{font-family:Georgia,serif;font-size:21px;font-weight:900;color:#244d30;margin:0 0 5px;line-height:1.45;overflow-wrap:anywhere}
+.branch-sub{font-size:15px;font-weight:800;line-height:1.6;color:var(--muted)}
+.code{flex:none;font-size:14px;font-weight:900;color:#765923;background:#f4ecd9;border-radius:8px;padding:6px 9px;white-space:nowrap}
+.member-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px;margin-top:9px;background:#fff;border:1px solid #e7e5dc;border-radius:10px;font-size:16px;line-height:1.6}
+.member-main{min-width:0}
+.member-name{font-size:18px;font-weight:900;color:#294b34;overflow-wrap:anywhere}
+.member-id{font-size:14px;font-weight:800;color:#657467;white-space:normal}
+.member-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.detail-button,.toggle{border:0;border-radius:20px;background:#e5eee1;color:#254d32;padding:8px 13px;font-size:14px;font-weight:900;cursor:pointer}
+.detail-button:hover,.toggle:hover{background:#d4e3ce}
+.member-details{display:none;margin-top:9px;padding:13px;background:#f0f5ed;border:1px solid #dce7d6;border-radius:10px;font-size:15px;font-weight:800;line-height:1.8;overflow-wrap:anywhere}
+.member-details.open{display:block}
+.member-photo{display:block;width:100px;height:100px;object-fit:cover;border-radius:12px;margin-top:9px;border:2px solid var(--line)}
+.toggle{margin-top:10px}
+.children{margin:12px 0 0 9px;padding-left:15px;border-left:3px solid #dfd0a9;display:grid;gap:11px}
+.children[hidden]{display:none}
+.admin-panel{margin-top:11px;padding:12px;background:#f0f5ed;border:2px dashed #93aa8e;border-radius:11px;font-size:14px;font-weight:800}
+.admin-panel-title{font-size:15px;font-weight:900;color:#214b35;margin-bottom:7px}
+.admin-panel label{display:inline-flex;align-items:center;gap:7px;margin:5px 12px 5px 0;font-size:14px;font-weight:900}
+.admin-panel input[type=checkbox]{width:19px;height:19px}
+.admin-panel input[type=number],.admin-panel input[type=text]{font-size:15px;font-weight:800;padding:7px;border:1px solid #bdcbb8;border-radius:7px;background:#fff}
+.admin-panel input[type=number]{width:85px}
+.admin-panel input[type=text]{width:135px}
+.admin-hint{color:#526457;margin-top:6px;font-size:13px;font-weight:800;line-height:1.6}
+.empty,.error{padding:15px;text-align:center;font-size:16px;font-weight:800;line-height:1.7;background:#fff;border:1px solid var(--line);border-radius:10px}
+.error{color:#812c24;background:#fff4f1;border-color:#e8c6bf}
+footer{background:#244d30;color:#fff;text-align:center;padding:20px;font-size:15px;font-weight:800}
+@media(max-width:800px){main{padding:0 11px 35px}.sons-row{grid-template-columns:1fr}.son-card.tara{max-width:none}.root-details,.person-facts{grid-template-columns:1fr}.son-card.lal{padding:18px 13px}.branch-top{flex-wrap:wrap}.member-line{align-items:flex-start;flex-direction:column}.code{white-space:normal}.children{margin-left:3px;padding-left:9px}}
 </style>
 </head>
 <body>
@@ -28,64 +90,317 @@ main{max-width:1450px;margin:25px auto;padding:0 16px 45px}.intro{text-align:cen
 <a href="index.html">Home</a><a href="about.html">Creator</a><a href="history.html">Our History</a><a class="active" href="branches-testing.html">Family Branches Testing</a><a href="family-tree-testing.html">Family Tree</a><a href="contact.html">Family Forum</a><a href="login.html" id="logoutLink">Login / Logout</a>
 </nav>
 <main>
-<section class="intro"><div class="eyebrow">OUR ROOTS • OUR GENERATIONS • OUR LEGACY</div><h2>The Kotecha Family Branches</h2><p>श्री रघुनाथमलजी कोटेचा के दोनों पुत्र — श्री ताराचंदजी और श्री लालचंदजी — एक ही मुख्य स्तर पर दिखाए गए हैं। श्री ताराचंदजी का अल्पायु में निधन हुआ। श्री लालचंदजी की पाँच पुत्र शाखाएँ और पाँच पुत्रियों के पारिवारिक संबंध आगे दिखाए गए हैं।</p></section>
+<section class="intro">
+<div class="eyebrow">OUR ROOTS • OUR GENERATIONS • OUR LEGACY</div>
+<h2>The Kotecha Family Branches</h2>
+<p>श्री रघुनाथमलजी कोटेचा के परिवार की वंश परंपरा। पहले मूल पूर्वज श्री रघुनाथमलजी का परिचय, फिर उनके दोनों पुत्र — छोटे कार्ड में श्री ताराचंदजी और प्रमुख बड़े कार्ड में श्री लालचंदजी। श्री ताराचंदजी का अल्पायु में निधन हुआ।</p>
+</section>
 <div id="status">Testing Worker से परिवार की जानकारी लोड हो रही है...</div>
 <div class="toolbar" id="toolbar" hidden>
-<button type="button" id="refreshBtn">Refresh Family Data</button><button type="button" id="openAllBtn">Open All Branches</button><button type="button" id="closeAllBtn">Close All Branches</button><button type="button" id="saveAllBtn" hidden>Save Display Changes</button>
+<button type="button" id="refreshBtn">Refresh Family Data</button>
+<button type="button" id="openAllBtn">Open All Branches</button>
+<button type="button" id="closeAllBtn">Close All Branches</button>
+<button type="button" id="saveAllBtn" hidden>Save All Display Changes</button>
 </div>
-<div class="stats"><div class="stat"><strong id="totalMembers">—</strong><span>Family Members</span></div><div class="stat"><strong id="mainBranches">10</strong><span>Main Branches</span></div><div class="stat"><strong id="branchCodes">—</strong><span>Branch Codes</span></div></div>
-<p class="legend">किसी शाखा के नीचे अगली पीढ़ी देखने के लिए Open Branch दबाएँ। Admin/Editor display क्रम और visibility बदल सकते हैं। ये बदलाव केवल Branches page पर लागू होंगे; मूल Family Tree और database के Branch_Code/रिश्ते नहीं बदलेंगे।</p>
+<div class="stats">
+<div class="stat"><strong id="totalMembers">—</strong><span>Kotecha Family Members</span></div>
+<div class="stat"><strong id="mainBranches">10</strong><span>Main Branches</span></div>
+<div class="stat"><strong id="branchCodes">—</strong><span>Branch Codes</span></div>
+</div>
+<p class="legend">Admin और Editor प्रत्येक सदस्य का Display Branch Code, Display Order और Show/Hide बदल सकते हैं। ये बदलाव केवल इस Testing Branches पेज पर लागू होंगे। मूल Family Tree, रिश्ते और members table का Branch_Code नहीं बदलेगा। सभी सदस्य परिवार की जानकारी देख सकते हैं; बदलाव केवल Admin/Editor कर सकते हैं।</p>
+
 <section id="treeArea" hidden>
-<section class="root-card"><div class="small">The Earliest Known Ancestor • Main Root</div><h3>Shree Raghunath Malji Kotecha</h3><p>परिवार के मूल पूर्वज • इनके दो पुत्र: श्री ताराचंदजी और श्री लालचंदजी</p></section>
+<section class="root-card" id="rootCard">
+<div class="small">The Earliest Known Ancestor • Main Root</div>
+<h3>Shree Raghunath Malji Kotecha</h3>
+<p class="root-desc">परिवार के मूल पूर्वज एवं वंश परंपरा के प्रारंभिक आधार।</p>
+<div class="root-details" id="rootFacts"></div>
+<div id="rootAdmin"></div>
+</section>
 <div class="root-connector"></div>
-<div class="root-children">
-<section class="root-branch tarachandji"><div class="branch-heading"><span class="badge">SON OF RAGHUNATH MALJI</span><div><h4>Shree Tarachandji Kotecha</h4><p>श्री रघुनाथमलजी कोटेचा के पुत्र।</p><p><b>अल्पायु में निधन।</b></p></div></div></section>
-<section class="root-branch lalchandji"><div class="branch-heading"><span class="badge">SON OF RAGHUNATH MALJI • MAIN FAMILY LINE</span><div><h4>Shree Lalchandji Kotecha</h4><p>श्री रघुनाथमलजी कोटेचा के पुत्र। इनकी शाखा से परिवार की आगे की वंश परंपरा चली।</p></div></div>
-<div class="branch-meta">श्री रघुनाथमलजी कोटेचा के दूसरे पुत्र • मुख्य पारिवारिक शाखा</div>
-<div class="group-label">Sons' Family Branches</div><div id="sonsTree" class="branch-list"></div>
-<div class="group-label">Daughters' Family Connections</div><div id="daughtersTree" class="branch-list"></div>
-</section></div></section>
+<div class="sons-row">
+<section class="son-card tara" id="taraCard">
+<div class="son-kicker">Younger Son of Shree Raghunath Malji</div>
+<h4>Shree Tarachandji Kotecha</h4>
+<p>श्री रघुनाथमलजी कोटेचा के छोटे पुत्र।</p>
+<div class="tara-note">अल्पायु में निधन</div>
+<div class="person-facts" id="taraFacts"></div>
+<div id="taraAdmin"></div>
+</section>
+
+<section class="son-card lal" id="lalCard">
+<div id="lalProfile">
+<div class="son-kicker">Elder Son • Main Family Line</div>
+<h4>Shree Lalchandji Kotecha</h4>
+<p>श्री रघुनाथमलजी कोटेचा के बड़े पुत्र। इनके परिवार से आगे की मुख्य पारिवारिक शाखाएँ और अगली पीढ़ियों का विवरण प्रदर्शित किया गया है।</p>
+<div class="person-facts" id="lalFacts"></div>
+<div id="lalAdmin"></div>
+</div>
+<div class="section-title">Sons' Family Branches</div>
+<div id="sonsTree" class="branch-list"></div>
+<div class="section-title">Daughters' Family Connections</div>
+<div id="daughtersTree" class="branch-list"></div>
+<div class="section-title" id="otherTitle" hidden>Other / Additional Branches</div>
+<div id="otherTree" class="branch-list"></div>
+<div class="section-title" id="unassignedTitle" hidden>Members Without a Display Branch</div>
+<div id="unassignedTree" class="branch-list"></div>
+</section>
+</div>
+</section>
 </main>
 <footer>© Kotecha Family Heritage • Preserving our family legacy for generations to come</footer>
+
 <script>
 'use strict';
 const API_URL='https://ofh-family-testing.disha0806.workers.dev';
-const MAIN_SONS=[{code:'B001',name:'Shree Moolchandji Lalchandji'},{code:'B002',name:'Shree Motilalji Lalchandji'},{code:'B003',name:'Shree Hiralalji Lalchandji'},{code:'B004',name:'Shree Sobhagmalji Lalchandji'},{code:'B005',name:'Shree Manakchandji Lalchandji'}];
-const MAIN_DAUGHTERS=[{code:'B006',name:'Shreemati Sona Bai Lalchandji'},{code:'B007',name:'Shreemati Chhoti Bai Lalchandji'},{code:'B008',name:'Shreemati Ranga Bai Lalchandji'},{code:'B009',name:'Shreemati Meera Bai Lalchandji'},{code:'B010',name:'Shreemati Nirmala Bai Lalchandji'}];
+const MAIN_SONS=[
+ {code:'B001',name:'Shree Moolchandji Lalchandji'},
+ {code:'B002',name:'Shree Motilalji Lalchandji'},
+ {code:'B003',name:'Shree Hiralalji Lalchandji'},
+ {code:'B004',name:'Shree Sobhagmalji Lalchandji'},
+ {code:'B005',name:'Shree Manakchandji Lalchandji'}
+];
+const MAIN_DAUGHTERS=[
+ {code:'B006',name:'Shreemati Sona Bai Lalchandji'},
+ {code:'B007',name:'Shreemati Chhoti Bai Lalchandji'},
+ {code:'B008',name:'Shreemati Ranga Bai Lalchandji'},
+ {code:'B009',name:'Shreemati Meera Bai Lalchandji'},
+ {code:'B010',name:'Shreemati Nirmala Bai Lalchandji'}
+];
+const ROOT_ID='OFH000001', LAL_ID='OFH000002';
 let members=[],settings=[],isStaff=false;
-const $=id=>document.getElementById(id),clean=v=>String(v??'').trim(),norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
-function val(o,...names){if(!o)return'';const keys=Object.keys(o);for(const n of names){const k=keys.find(x=>norm(x)===norm(n));if(k&&o[k]!==null&&o[k]!==undefined)return o[k]}return''}
+const $=id=>document.getElementById(id);
+const clean=v=>String(v??'').trim();
+const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function val(o,...names){
+ if(!o)return'';
+ const keys=Object.keys(o);
+ for(const n of names){const k=keys.find(x=>norm(x)===norm(n));if(k&&o[k]!==null&&o[k]!==undefined)return o[k]}
+ return'';
+}
 function familyId(m){return clean(val(m,'Family_ID','Family ID','family_id'))}
 function branchCode(m){return clean(val(m,'Branch_Code','Branch Code','branch_code')).toUpperCase()}
 function gender(m){return clean(val(m,'Gender','gender')).toLowerCase()}
 function female(m){return ['female','f','woman','स्त्री','महिला'].includes(gender(m))}
 function male(m){return ['male','m','man','पुरुष'].includes(gender(m))}
-function fullName(m){return [val(m,'First_Name','First name','FirstName'),val(m,'Middle_Name','Middle name','MiddleName'),val(m,'Last_Name','Last name','LastName')].map(clean).filter(Boolean).join(' ')||'Name not available'}
-function spouse(m){const sid=clean(val(m,'Spouse_ID','Spouse ID','spouse_id'));return sid?members.find(x=>familyId(x)===sid):null}
+function fullName(m){
+ const n=[val(m,'First_Name','First name','FirstName'),val(m,'Middle_Name','Middle name','MiddleName'),val(m,'Last_Name','Last name','LastName')].map(clean).filter(Boolean).join(' ');
+ return n||'Name not available';
+}
+function findById(id){return members.find(m=>familyId(m)===id)||null}
+function findByName(fragment){const f=norm(fragment);return members.find(m=>norm(fullName(m)).includes(f))||null}
+function spouse(m){const sid=clean(val(m,'Spouse_ID','Spouse ID','spouse_id'));return sid?findById(sid):null}
 function spouseName(m){const s=spouse(m);return s?fullName(s):''}
 function getSetting(id){return settings.find(s=>clean(val(s,'family_id','Family_ID'))===id)||{}}
 function isVisible(m){const s=getSetting(familyId(m));return !(s.is_visible===0||s.is_visible==='0'||s.is_visible===false)}
 function displayCode(m){return clean(getSetting(familyId(m)).display_branch_code)||branchCode(m)}
 function displayOrder(m){const v=getSetting(familyId(m)).display_order;return v===null||v===undefined||v===''?999999:Number(v)}
-function sortPeople(a,b){if(male(a)!==male(b))return male(a)?-1:1;if(female(a)!==female(b))return female(a)?1:-1;return fullName(a).localeCompare(fullName(b),'en')}
-function roleFromStorage(){for(const k of ['role','userRole','user_role','currentRole','current_role','ofh_role']){const v=clean(localStorage.getItem(k)).toLowerCase();if(v==='admin'||v==='editor')return v}for(const k of ['user','currentUser','loggedInUser','userData']){try{const o=JSON.parse(localStorage.getItem(k)||'null'),r=clean(o?.role||o?.Role).toLowerCase();if(r==='admin'||r==='editor')return r}catch(e){}}return''}
-async function api(path,options={}){const token=localStorage.getItem('token');if(!token)throw new Error('Login session नहीं मिला। कृपया Login करें।');const response=await fetch(API_URL+path,{...options,headers:{Accept:'application/json',Authorization:'Bearer '+token,...(options.headers||{})}});let data={};try{data=await response.json()}catch(e){}if(response.status===401){localStorage.removeItem('token');throw new Error('Login session समाप्त हो गया है। कृपया दोबारा Login करें।')}if(!response.ok)throw new Error(data.message||data.error||('Server error '+response.status));return data}
-function extractArray(data,keys){if(Array.isArray(data))return data;for(const k of keys){if(Array.isArray(data?.[k]))return data[k]}return[]}
-function allOriginalCodes(){return [...new Set(members.map(branchCode).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}
-function membersForDisplayCode(code){return members.filter(m=>displayCode(m)===code&&isVisible(m)).sort((a,b)=>displayOrder(a)-displayOrder(b)||sortPeople(a,b))}
-function directChildCodes(code,codes){const prefix=code+'-';return codes.filter(c=>c.startsWith(prefix)&&c.slice(prefix.length)&&!c.slice(prefix.length).includes('-')).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}
-function branchLabel(code){const known=[...MAIN_SONS,...MAIN_DAUGHTERS].find(x=>x.code===code);if(known)return known.name;const people=members.filter(m=>branchCode(m)===code).sort(sortPeople);return people.length?fullName(people[0]):code}
-function makeDetails(m){const box=document.createElement('div');box.className='member-details';const rows=[['Family ID',familyId(m)],['Date of Birth',val(m,'DOB','Date_of_Birth','Date of Birth')],['Father ID',val(m,'Father_ID','Father ID')],['Mother ID',val(m,'Mother_ID','Mother ID')],['Spouse',spouseName(m)||val(m,'Spouse_ID','Spouse ID')],['City',val(m,'City')],['State',val(m,'State')],['Country',val(m,'Country')],['Generation',val(m,'Generation')],['Notes',val(m,'Notes')]];rows.forEach(([k,v])=>{if(clean(v)){const line=document.createElement('div');line.textContent=k+': '+v;box.appendChild(line)}});const photo=val(m,'Photo_URL','PhotoUrl','photo_url','Photo','photo');if(clean(photo)){const img=document.createElement('img');img.className='member-photo';img.src=String(photo);img.alt='Member photo';img.loading='lazy';box.appendChild(img)}return box}
-function makeAdminPanel(m){const panel=document.createElement('div');panel.className='admin-panel';panel.dataset.familyId=familyId(m);const setting=getSetting(familyId(m));const showLabel=document.createElement('label'),show=document.createElement('input');show.type='checkbox';show.checked=isVisible(m);show.dataset.field='visible';showLabel.append(show,document.createTextNode(' Show in Branches'));panel.appendChild(showLabel);const orderLabel=document.createElement('label');orderLabel.append('Display Order ');const order=document.createElement('input');order.type='number';order.min='1';order.step='1';order.value=setting.display_order??'';order.placeholder='Auto';order.dataset.field='order';orderLabel.appendChild(order);panel.appendChild(orderLabel);const codeLabel=document.createElement('label');codeLabel.append('Display Branch Code ');const code=document.createElement('input');code.type='text';code.value=setting.display_branch_code||'';code.placeholder=branchCode(m);code.dataset.field='code';codeLabel.appendChild(code);panel.appendChild(codeLabel);const hint=document.createElement('div');hint.className='admin-hint';hint.textContent='ये setting केवल Family Branches के display पर लागू होगी।';panel.appendChild(hint);return panel}
-function makeMemberLine(m){const wrap=document.createElement('div');const line=document.createElement('div');line.className='member-line';const main=document.createElement('div');main.className='member-main';const nm=document.createElement('div');nm.className='member-name';nm.textContent=fullName(m);main.appendChild(nm);const id=document.createElement('div');id.className='member-id';id.textContent='Family ID: '+familyId(m);main.appendChild(id);const actions=document.createElement('div');actions.className='member-actions';const btn=document.createElement('button');btn.className='detail-button';btn.type='button';btn.textContent='View Details';const details=makeDetails(m);btn.addEventListener('click',()=>{details.classList.toggle('open');btn.textContent=details.classList.contains('open')?'Hide Details':'View Details'});actions.appendChild(btn);main.appendChild(actions);line.appendChild(main);wrap.append(line,details);if(isStaff)wrap.appendChild(makeAdminPanel(m));return wrap}
-function makeBranchCard(code,codes,depth=0){const card=document.createElement('article');card.className='branch-card'+(depth===0?' main-branch':'');const top=document.createElement('div');top.className='branch-top';const title=document.createElement('div');title.className='branch-title';const h=document.createElement('h5');h.textContent=branchLabel(code);title.appendChild(h);const people=membersForDisplayCode(code);const sub=document.createElement('div');sub.className='branch-sub';sub.textContent=people.length+' visible member(s) • '+code;title.appendChild(sub);const badge=document.createElement('span');badge.className='code';badge.textContent=code;top.append(title,badge);card.appendChild(top);people.forEach(m=>card.appendChild(makeMemberLine(m)));const kids=directChildCodes(code,codes).filter(c=>members.some(m=>branchCode(m)===c));if(kids.length){const button=document.createElement('button');button.type='button';button.className='toggle';button.textContent='Open Branch';const box=document.createElement('div');box.className='children';box.hidden=true;kids.forEach(child=>box.appendChild(makeBranchCard(child,codes,depth+1)));button.addEventListener('click',()=>{box.hidden=!box.hidden;button.textContent=box.hidden?'Open Branch':'Close Branch'});card.append(button,box)}if(!people.length&&!kids.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='इस शाखा में दिखाने के लिए कोई सदस्य उपलब्ध नहीं है।';card.appendChild(empty)}return card}
-function render(){const codes=allOriginalCodes();$('totalMembers').textContent=members.length;$('branchCodes').textContent=codes.length;$('sonsTree').replaceChildren();$('daughtersTree').replaceChildren();MAIN_SONS.forEach(b=>{if(codes.includes(b.code))$('sonsTree').appendChild(makeBranchCard(b.code,codes))});MAIN_DAUGHTERS.forEach(b=>{if(codes.includes(b.code))$('daughtersTree').appendChild(makeBranchCard(b.code,codes))});const missing=MAIN_SONS.concat(MAIN_DAUGHTERS).filter(b=>!codes.includes(b.code));if(missing.length){const note=document.createElement('div');note.className='empty';note.textContent='इन मुख्य Branch Codes में अभी कोई member record नहीं मिला: '+missing.map(x=>x.code).join(', ');$('sonsTree').appendChild(note)}$('treeArea').hidden=false;$('toolbar').hidden=false;$('saveAllBtn').hidden=!isStaff}
-async function load(){ $('status').textContent='Testing Worker से परिवार की जानकारी लोड हो रही है...';$('treeArea').hidden=true;$('toolbar').hidden=true;try{const token=localStorage.getItem('token');if(!token){$('status').textContent='Login आवश्यक है। Login पेज पर भेजा जा रहा है...';setTimeout(()=>location.href='login.html',900);return}const [memberData,settingData]=await Promise.all([api('/api/members'),api('/api/branch-settings').catch(()=>({settings:[]}))]);members=extractArray(memberData,['members','data','results']);settings=extractArray(settingData,['settings','data']);isStaff=['admin','editor'].includes(roleFromStorage());render();$('status').textContent='Family information Testing Database से प्राप्त हुई।'+(isStaff?' Admin/Editor Display Controls उपलब्ध हैं।':'');}catch(e){$('status').innerHTML='';const box=document.createElement('div');box.className='error';box.textContent='Family data load नहीं हो पाया: '+e.message;$('status').appendChild(box)}}
-function collectChanges(){const rows=[];document.querySelectorAll('.admin-panel').forEach(panel=>{const id=panel.dataset.familyId;const visible=panel.querySelector('[data-field="visible"]').checked;const orderRaw=panel.querySelector('[data-field="order"]').value.trim();const codeRaw=panel.querySelector('[data-field="code"]').value.trim();rows.push({family_id:id,is_visible:visible,display_order:orderRaw===''?null:Number(orderRaw),display_branch_code:codeRaw||null})});return rows}
-async function saveChanges(){if(!isStaff){alert('Admin या Editor permission आवश्यक है।');return}const rows=collectChanges();if(!rows.length){alert('Save करने के लिए कोई बदलाव नहीं है।');return}if(rows.some(r=>r.display_order!==null&&(!Number.isFinite(r.display_order)||r.display_order<1))){alert('Display Order में 1 या उससे बड़ी संख्या डालें।');return}$('status').textContent='Display changes save हो रहे हैं...';try{const result=await api('/api/branch-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({settings:rows})});$('status').textContent=result.message||'Display changes save हो गए।';await load()}catch(e){$('status').textContent='Save नहीं हुआ: '+e.message;alert('Save नहीं हुआ: '+e.message)}}
-function setAll(open){document.querySelectorAll('.children').forEach(el=>el.hidden=!open);document.querySelectorAll('.toggle').forEach(btn=>btn.textContent=open?'Close Branch':'Open Branch')}
-async function logout(){const token=localStorage.getItem('token');if(token){try{await fetch(API_URL+'/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token}})}catch(e){}}localStorage.removeItem('token');location.href='login.html'}
-$('refreshBtn').addEventListener('click',load);$('openAllBtn').addEventListener('click',()=>setAll(true));$('closeAllBtn').addEventListener('click',()=>setAll(false));$('saveAllBtn').addEventListener('click',saveChanges);$('logoutLink').addEventListener('click',e=>{e.preventDefault();logout()});load();
+function sortPeople(a,b){
+ if(displayOrder(a)!==displayOrder(b))return displayOrder(a)-displayOrder(b);
+ if(male(a)!==male(b))return male(a)?-1:1;
+ if(female(a)!==female(b))return female(a)?1:-1;
+ return fullName(a).localeCompare(fullName(b),'en');
+}
+function roleFromStorage(){
+ for(const k of ['role','userRole','user_role','currentRole','current_role','ofh_role']){
+  const v=clean(localStorage.getItem(k)).toLowerCase();if(v==='admin'||v==='editor')return v;
+ }
+ for(const k of ['user','currentUser','loggedInUser','userData']){
+  try{const o=JSON.parse(localStorage.getItem(k)||'null');const r=clean(o?.role||o?.Role).toLowerCase();if(r==='admin'||r==='editor')return r}catch(e){}
+ }
+ return'';
+}
+async function api(path,options={}){
+ const token=localStorage.getItem('token');
+ if(!token)throw new Error('Login session नहीं मिला। कृपया Login करें।');
+ const response=await fetch(API_URL+path,{...options,headers:{Accept:'application/json',Authorization:'Bearer '+token,...(options.headers||{})}});
+ let data={};try{data=await response.json()}catch(e){}
+ if(response.status===401){localStorage.removeItem('token');throw new Error('Login session समाप्त हो गया है। कृपया दोबारा Login करें।')}
+ if(!response.ok)throw new Error(data.message||data.error||('Server error '+response.status));
+ return data;
+}
+function extractArray(data,keys){
+ if(Array.isArray(data))return data;
+ for(const k of keys){if(Array.isArray(data?.[k]))return data[k]}
+ return[];
+}
+function makeFactRows(m){
+ const rows=[
+  ['Family ID',familyId(m)],
+  ['Branch Code',branchCode(m)],
+  ['Generation',val(m,'Generation')],
+  ['Date of Birth',val(m,'DOB','Date_of_Birth','Date of Birth')],
+  ['Father ID',val(m,'Father_ID','Father ID')],
+  ['Mother ID',val(m,'Mother_ID','Mother ID')],
+  ['Spouse',spouseName(m)||val(m,'Spouse_ID','Spouse ID')],
+  ['City',val(m,'City')],['State',val(m,'State')],['Country',val(m,'Country')],
+  ['Notes',val(m,'Notes')]
+ ];
+ return rows.filter(x=>clean(x[1]));
+}
+function fillFacts(target,m){
+ const box=$(target);box.replaceChildren();
+ if(!m){box.textContent='इस सदस्य का विस्तृत रिकॉर्ड अभी Testing Database में नहीं मिला।';return}
+ makeFactRows(m).forEach(([k,v])=>{const d=document.createElement('div');d.textContent=k+': '+v;box.appendChild(d)});
+ const photo=val(m,'Photo_URL','PhotoUrl','photo_url','Photo','photo');
+ if(clean(photo)){const img=document.createElement('img');img.className='member-photo';img.src=String(photo);img.alt='Member photo';img.loading='lazy';box.appendChild(img)}
+}
+function makeAdminPanel(m){
+ if(!m)return document.createElement('div');
+ const panel=document.createElement('div');panel.className='admin-panel';panel.dataset.familyId=familyId(m);
+ const setting=getSetting(familyId(m));
+ const title=document.createElement('div');title.className='admin-panel-title';title.textContent='Admin / Editor Display Controls';panel.appendChild(title);
+ const showLabel=document.createElement('label'),show=document.createElement('input');
+ show.type='checkbox';show.checked=isVisible(m);show.dataset.field='visible';
+ showLabel.append(show,document.createTextNode(' इस सदस्य को Branches page पर दिखाएँ'));panel.appendChild(showLabel);
+ const orderLabel=document.createElement('label');orderLabel.append('Display Order ');
+ const order=document.createElement('input');order.type='number';order.min='1';order.step='1';order.value=setting.display_order??'';order.placeholder='Auto';order.dataset.field='order';orderLabel.appendChild(order);panel.appendChild(orderLabel);
+ const codeLabel=document.createElement('label');codeLabel.append('Display Branch Code ');
+ const code=document.createElement('input');code.type='text';code.value=setting.display_branch_code||'';code.placeholder=branchCode(m)||'Enter code';code.dataset.field='code';codeLabel.appendChild(code);panel.appendChild(codeLabel);
+ const hint=document.createElement('div');hint.className='admin-hint';hint.textContent='Display Branch Code बदलने से यह सदस्य इस पेज पर चुनी हुई शाखा में दिखेगा। खाली छोड़ने पर मूल Branch_Code लागू रहेगा। मूल database Branch_Code और रिश्ते नहीं बदलेंगे।';panel.appendChild(hint);
+ return panel;
+}
+function makeMemberDetails(m){
+ const box=document.createElement('div');box.className='member-details';
+ makeFactRows(m).forEach(([k,v])=>{const d=document.createElement('div');d.textContent=k+': '+v;box.appendChild(d)});
+ const photo=val(m,'Photo_URL','PhotoUrl','photo_url','Photo','photo');
+ if(clean(photo)){const img=document.createElement('img');img.className='member-photo';img.src=String(photo);img.alt='Member photo';img.loading='lazy';box.appendChild(img)}
+ return box;
+}
+function makeMemberLine(m){
+ const wrap=document.createElement('div');
+ const line=document.createElement('div');line.className='member-line';
+ const main=document.createElement('div');main.className='member-main';
+ const nm=document.createElement('div');nm.className='member-name';nm.textContent=fullName(m)+(isStaff&&!isVisible(m)?' — HIDDEN FROM FAMILY VIEW':'');main.appendChild(nm);
+ const id=document.createElement('div');id.className='member-id';id.textContent='Family ID: '+familyId(m)+' • Original Branch: '+(branchCode(m)||'Not assigned');main.appendChild(id);
+ const actions=document.createElement('div');actions.className='member-actions';
+ const btn=document.createElement('button');btn.className='detail-button';btn.type='button';btn.textContent='View Details';
+ const details=makeMemberDetails(m);
+ btn.addEventListener('click',()=>{details.classList.toggle('open');btn.textContent=details.classList.contains('open')?'Hide Details':'View Details'});
+ actions.appendChild(btn);main.appendChild(actions);line.appendChild(main);
+ wrap.append(line,details);
+ if(isStaff)wrap.appendChild(makeAdminPanel(m));
+ return wrap;
+}
+function displayCodes(){
+ return [...new Set(members.map(displayCode).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+}
+function directChildCodes(code,codes){
+ const prefix=code+'-';
+ return codes.filter(c=>c.startsWith(prefix)&&c.slice(prefix.length)&&!c.slice(prefix.length).includes('-')).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+}
+function branchLabel(code){
+ const known=[...MAIN_SONS,...MAIN_DAUGHTERS].find(x=>x.code===code);if(known)return known.name;
+ const people=members.filter(m=>displayCode(m)===code).sort(sortPeople);
+ return people.length?fullName(people[0]):code;
+}
+function membersForCode(code){return members.filter(m=>displayCode(m)===code&&(isStaff||isVisible(m))).sort(sortPeople)}
+function makeBranchCard(code,codes,depth=0,seen=new Set()){
+ const card=document.createElement('article');card.className='branch-card'+(depth===0?' main-branch':'');
+ const top=document.createElement('div');top.className='branch-top';
+ const title=document.createElement('div');title.className='branch-title';
+ const h=document.createElement('h5');h.textContent=branchLabel(code);title.appendChild(h);
+ const people=membersForCode(code);
+ const sub=document.createElement('div');sub.className='branch-sub';sub.textContent=people.length+' visible member(s) • Display Branch Code: '+code;title.appendChild(sub);
+ const badge=document.createElement('span');badge.className='code';badge.textContent=code;top.append(title,badge);card.appendChild(top);
+ people.forEach(m=>{if(!seen.has(familyId(m))){seen.add(familyId(m));card.appendChild(makeMemberLine(m))}});
+ const kids=directChildCodes(code,codes).filter(c=>members.some(m=>displayCode(m)===c&&(isStaff||isVisible(m))));
+ if(kids.length){
+  const button=document.createElement('button');button.type='button';button.className='toggle';button.textContent='Open Branch';
+  const box=document.createElement('div');box.className='children';box.hidden=true;
+  kids.forEach(child=>box.appendChild(makeBranchCard(child,codes,depth+1,seen)));
+  button.addEventListener('click',()=>{box.hidden=!box.hidden;button.textContent=box.hidden?'Open Branch':'Close Branch'});
+  card.append(button,box);
+ }
+ if(!people.length&&!kids.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='इस शाखा में अभी कोई visible member नहीं है।';card.appendChild(empty)}
+ return card;
+}
+function addMissingMembers(seen){
+ const unassigned=members.filter(m=>isVisible(m)&&!displayCode(m)&&!seen.has(familyId(m))).sort(sortPeople);
+ $('unassignedTree').replaceChildren();
+ if(unassigned.length){$('unassignedTitle').hidden=false;unassigned.forEach(m=>{$('unassignedTree').appendChild(makeMemberLine(m));seen.add(familyId(m))})}
+ else $('unassignedTitle').hidden=true;
+}
+function render(){
+ const root=findById(ROOT_ID)||findByName('Raghunath Malji');
+ const lal=findById(LAL_ID)||findByName('Lalchandji');
+ const tara=findByName('Tarachandji');
+ fillFacts('rootFacts',root);fillFacts('lalFacts',lal);fillFacts('taraFacts',tara);
+ $('rootAdmin').replaceChildren();$('lalAdmin').replaceChildren();$('taraAdmin').replaceChildren();
+ $('rootCard').style.display=(root&&isVisible(root))||isStaff?'':'none';
+ $('taraCard').style.display=(tara&&isVisible(tara))||isStaff?'':'none';
+ $('lalProfile').style.display=(lal&&isVisible(lal))||isStaff?'':'none';
+ if(isStaff){if(root)$('rootAdmin').appendChild(makeAdminPanel(root));if(lal)$('lalAdmin').appendChild(makeAdminPanel(lal));if(tara)$('taraAdmin').appendChild(makeAdminPanel(tara))}
+ $('totalMembers').textContent=members.length;
+ const codes=displayCodes();$('branchCodes').textContent=codes.length;
+ $('sonsTree').replaceChildren();$('daughtersTree').replaceChildren();$('otherTree').replaceChildren();
+ const seen=new Set([familyId(root),familyId(lal),familyId(tara)].filter(Boolean));
+ MAIN_SONS.forEach(b=>{if(codes.includes(b.code))$('sonsTree').appendChild(makeBranchCard(b.code,codes,0,seen))});
+ MAIN_DAUGHTERS.forEach(b=>{if(codes.includes(b.code))$('daughtersTree').appendChild(makeBranchCard(b.code,codes,0,seen))});
+ const standard=MAIN_SONS.concat(MAIN_DAUGHTERS).map(x=>x.code);
+ const otherTop=codes.filter(c=>!['MAIN_ROOT','ROOT'].includes(c)&&!standard.includes(c)&&!standard.some(base=>c.startsWith(base+'-'))&&!c.includes('-'));
+ otherTop.forEach(c=>$('otherTree').appendChild(makeBranchCard(c,codes,0,seen)));
+ const leftover=members.filter(m=>isVisible(m)&&!seen.has(familyId(m))&&!['MAIN_ROOT','ROOT'].includes(displayCode(m))).sort(sortPeople);
+ leftover.forEach(m=>{const card=document.createElement('article');card.className='branch-card';const title=document.createElement('h5');title.textContent=displayCode(m)||'Unassigned';card.appendChild(title);card.appendChild(makeMemberLine(m));$('otherTree').appendChild(card);seen.add(familyId(m))});
+ $('otherTitle').hidden=!$('otherTree').children.length;
+ addMissingMembers(seen);
+ $('treeArea').hidden=false;$('toolbar').hidden=false;$('saveAllBtn').hidden=!isStaff;
+}
+async function load(){
+ $('status').textContent='Testing Worker से परिवार की जानकारी लोड हो रही है...';
+ $('treeArea').hidden=true;$('toolbar').hidden=true;
+ try{
+  const token=localStorage.getItem('token');
+  if(!token){$('status').textContent='Login आवश्यक है। Login पेज पर भेजा जा रहा है...';setTimeout(()=>location.href='login.html',900);return}
+  const [memberData,settingData]=await Promise.all([api('/api/members'),api('/api/branch-settings')]);
+  members=extractArray(memberData,['members','data','results']);
+  settings=extractArray(settingData,['settings','data']);
+  if(!members.length)throw new Error('Testing Database से member records नहीं मिले।');
+  isStaff=['admin','editor'].includes(roleFromStorage());
+  render();
+  $('status').textContent='Family information Testing Database से प्राप्त हुई।'+(isStaff?' Admin/Editor के लिए सभी सदस्यों के Display Controls उपलब्ध हैं।':'');
+ }catch(e){
+  $('status').replaceChildren();const box=document.createElement('div');box.className='error';box.textContent='Family data load नहीं हो पाया: '+e.message;$('status').appendChild(box);
+ }
+}
+function collectChanges(){
+ const rows=[];
+ document.querySelectorAll('.admin-panel').forEach(panel=>{
+  const id=panel.dataset.familyId;if(!id)return;
+  const visible=panel.querySelector('[data-field="visible"]').checked;
+  const orderRaw=panel.querySelector('[data-field="order"]').value.trim();
+  const codeRaw=panel.querySelector('[data-field="code"]').value.trim();
+  rows.push({family_id:id,is_visible:visible,display_order:orderRaw===''?null:Number(orderRaw),display_branch_code:codeRaw||null});
+ });
+ return rows;
+}
+async function saveChanges(){
+ if(!isStaff){alert('Admin या Editor permission आवश्यक है।');return}
+ const rows=collectChanges();
+ if(!rows.length){alert('Save करने के लिए कोई बदलाव नहीं है।');return}
+ if(rows.some(r=>r.display_order!==null&&(!Number.isFinite(r.display_order)||r.display_order<1))){alert('Display Order में 1 या उससे बड़ी संख्या डालें।');return}
+ $('status').textContent='सभी सदस्यों के Display Changes save हो रहे हैं...';
+ try{
+  const result=await api('/api/branch-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({settings:rows})});
+  $('status').textContent=result.message||'Display changes save हो गए।';
+  await load();
+ }catch(e){$('status').textContent='Save नहीं हुआ: '+e.message;alert('Save नहीं हुआ: '+e.message)}
+}
+function setAll(open){
+ document.querySelectorAll('.children').forEach(el=>el.hidden=!open);
+ document.querySelectorAll('.toggle').forEach(btn=>btn.textContent=open?'Close Branch':'Open Branch');
+}
+async function logout(){
+ const token=localStorage.getItem('token');
+ if(token){try{await fetch(API_URL+'/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token}})}catch(e){}}
+ localStorage.removeItem('token');location.href='login.html';
+}
+$('refreshBtn').addEventListener('click',load);
+$('openAllBtn').addEventListener('click',()=>setAll(true));
+$('closeAllBtn').addEventListener('click',()=>setAll(false));
+$('saveAllBtn').addEventListener('click',saveChanges);
+$('logoutLink').addEventListener('click',e=>{e.preventDefault();logout()});
+load();
 </script>
 </body>
 </html>
