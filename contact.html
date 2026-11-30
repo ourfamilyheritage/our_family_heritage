@@ -511,7 +511,11 @@ function showMembers() {
 
         heading.className = "member-name";
 
-        heading.textContent = name;
+       const city = getValue(member, "City") || "";
+
+heading.textContent = city
+    ? name + " (" + city + ")"
+    : name;
 
        const familyID = document.createElement("div");
 
