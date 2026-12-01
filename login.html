@@ -104,9 +104,10 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                    email: document.getElementById("email").value,
-                    password: document.getElementById("password").value
+              body: JSON.stringify({
+                    email: document.getElementById("email").value.trim().toLowerCase(),
+                    password: document.getElementById("password").value,
+                    remember_me: document.getElementById("rememberMe").checked
                 })
             }
         );
@@ -115,7 +116,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
         if (data.success) {
             localStorage.setItem("token", data.token);
-            localStorage.setItem("session_id", data.session_id);
+            
             message.innerText = "Login Successful!";setTimeout(() => {
     window.location.href = "family-tree.html";
 }, 1000);
