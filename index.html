@@ -77,11 +77,118 @@ header h1 {
     }
 }
 
+    /* OFFICIAL LAUNCH PAGE */
+
+.launch-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f5e9, #e5efdf);
+    padding: 35px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.launch-page h1 {
+    color: #123d29;
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.launch-page h2 {
+    color: #174d32;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.launch-page p {
+    color: #183d29;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.launch-date {
+    color: #80551f;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 25px;
+}
+
+.enter-button {
+    background: #174d32;
+    color: white;
+    padding: 17px 30px;
+    border: 2px solid #c6a45b;
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .launch-page h1 {
+        font-size: 32px;
+    }
+
+    .launch-page h2 {
+        font-size: 25px;
+    }
+
+    .launch-page p {
+        font-size: 19px;
+    }
+}
 </style>
 </head>
 
 <body>
+<section class="launch-page" id="launch-page">
 
+    <h1>Our Family Heritage</h1>
+
+    <h2>Preserving Our Past, Connecting Our Future</h2>
+
+    <img src="banyan_tree_new.jpeg"
+         alt="Kotecha Family Heritage"
+         style="width:90%; max-width:500px; margin:20px auto;">
+
+    <p>
+        कोटेचा परिवार की डिजिटल विरासत में
+        आपका हार्दिक स्वागत है।
+    </p>
+
+    <p>
+        हमारे परिवार का इतिहास, वंश-वृक्ष,
+        पारिवारिक शाखाएँ और पीढ़ियों की
+        अनमोल स्मृतियाँ संजोने का एक प्रयास।
+    </p>
+
+    <div class="launch-date">
+        शुभारंभ – 3 दिसंबर 2026
+    </div>
+
+    <p>
+        स्नेह और समर्पण के साथ निर्मित<br>
+        Anjali Sharad Kotecha
+    </p>
+
+    <br>
+
+    <button class="enter-button"
+    onclick="document.getElementById('launch-page').style.display='none'; document.getElementById('main-home').style.display='block';">
+
+        हमारी विरासत में प्रवेश करें
+
+    </button>
+
+</section>
+    <div id="main-home" style="display:none;">
 <header>
     <h1>Kotecha Family Heritage</h1>
 </header>
@@ -127,5 +234,6 @@ Our History
 आध्यात्मिक विरासत
 </a>
 </div>
+    </div>
 </body>
 </html>
