@@ -149,52 +149,49 @@ header h1 {
 
 <body>
 <section class="launch-page" id="launch-page">
-<h1>कोटेचा परिवार की विरासत</h1>
-    <h1>Our Family Heritage</h1>
+    <div style="text-align:right; margin:15px;">
+  <button onclick="setLanguage('hi')">हिंदी</button>
+  <button onclick="setLanguage('en')">English</button>
+</div>
+<h1 id="launch-title">कोटेचा परिवार की विरासत</h1>
 
-   <h2>अतीत को संजोएँ, भविष्य की पीढ़ियों को जोड़ें।</h2>
+  <h2 id="launch-subtitle">अतीत को संजोएँ, भविष्य की पीढ़ियों को जोड़ें।</h2>
     <img src="banyan_tree_new.jpeg"
          alt="Kotecha Family Heritage"
          style="width:90%; max-width:500px; margin:20px auto;">
 
     <p>
        <p>
-आधिकारिक शुभारंभ – 3 दिसंबर 2026
+<p id="launch-date">आधिकारिक शुभारंभ – 3 दिसंबर 2026</p>
 </p>
 
-<p>
+<p id="launch-description">
 कोटेचा परिवार के इतिहास, जड़ों, परंपराओं और स्मृतियों को संजोने तथा पीढ़ियों को अपनी विरासत से जोड़ने की एक हार्दिक पहल।
 </p>
 
-<p>
+<p id="launch-dedication">
 हमारी आदरणीय सासू माँ श्रीमती सायर बाई धरमचंदजी कोटेचा जी के 88वें जन्मदिवस पर सप्रेम समर्पित।
-</p>
+</p>>
 
-<p>
-स्नेह, कृतज्ञता और सम्मान के साथ।
-</p>
-
-<p>
+<p id="launch-creator">
 अंजलि शरद कोटेचा<br>
 पुत्रवधू – स्वर्गीय श्री धरमचंदजी हीरालालजी कोटेचा
 </p>
 
-<p>
+<p id="launch-role">
 निर्माता एवं पहलकर्ता
 </p>
 
-<p>
-हमारी जड़ें, हमारे रिश्ते, हमारी विरासत — सदैव।
+<p id="launch-closing">
+हमारी जड़ें, हमारे रिश्ते, हमारी विरासत – सदैव।
 </p>
 
     <br>
 
-    <button class="enter-button"
-    onclick="document.getElementById('launch-page').style.display='none'; document.getElementById('main-home').style.display='block';">
-
-        हमारी विरासत में प्रवेश करें
-
-    </button>
+  <button id="launch-button" class="enter-button"
+onclick="document.getElementById('launch-page').style.display='none'; document.getElementById('main-home').style.display='block';">
+हमारी विरासत में प्रवेश करें
+</button>
 
 </section>
     <div id="main-home" style="display:none;">
