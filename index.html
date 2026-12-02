@@ -144,6 +144,34 @@ header h1 {
         font-size: 19px;
     }
 }
+    .launch-page button {
+    background-color: #064b32;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 14px 28px;
+    margin: 8px;
+    border: 2px solid #064b32;
+    border-radius: 10px;
+    cursor: pointer;
+    min-width: 110px;
+}
+
+.launch-page button:hover {
+    background-color: #033522;
+}
+    #launch-page button {
+    background-color: #064b32 !important;
+    color: white !important;
+    font-size: 22px !important;
+    font-weight: bold !important;
+    padding: 14px 28px !important;
+    margin: 8px !important;
+    border: 2px solid #064b32 !important;
+    border-radius: 10px !important;
+    min-width: 130px;
+    cursor: pointer;
+}
 </style>
 </head>
 
@@ -241,5 +269,41 @@ Our History
 </a>
 </div>
     </div>
+    <script>
+function setLanguage(lang) {
+
+    const translations = {
+        hi: {
+            "launch-title": "कोटेचा परिवार की विरासत",
+            "launch-subtitle": "अतीत को संजोएँ, भविष्य की पीढ़ियों को जोड़ें।",
+            "launch-date": "आधिकारिक शुभारंभ – 3 दिसंबर 2026",
+            "launch-description": "कोटेचा परिवार के इतिहास, जड़ों, परंपराओं और स्मृतियों को संजोने तथा पीढ़ियों को अपनी विरासत से जोड़ने की एक हार्दिक पहल।",
+            "launch-dedication": "हमारी आदरणीय सासू माँ श्रीमती सायर बाई धरमचंदजी कोटेचा जी के 88वें जन्मदिवस पर सप्रेम समर्पित।",
+            "launch-creator": "अंजलि शरद कोटेचा<br>पुत्रवधू – स्वर्गीय श्री धरमचंदजी हीरालालजी कोटेचा",
+            "launch-role": "निर्माता एवं पहलकर्ता",
+            "launch-closing": "हमारी जड़ें, हमारे रिश्ते, हमारी विरासत — सदैव।",
+            "launch-button": "हमारी विरासत में प्रवेश करें"
+        },
+        en: {
+            "launch-title": "Kotecha Family Heritage",
+            "launch-subtitle": "Preserving Our Past, Connecting Our Future",
+            "launch-date": "Official Launch – 3 December 2026",
+            "launch-description": "A heartfelt initiative to preserve the history, roots, traditions and memories of the Kotecha family and connect generations with their heritage.",
+            "launch-dedication": "Lovingly dedicated on the 88th birthday of our respected mother, Mrs. Sayar Bai Dharamchandji Kotecha.",
+            "launch-creator": "Anjali Sharad Kotecha<br>Daughter-in-law of Late Shri Dharamchandji Hiralalji Kotecha",
+            "launch-role": "Creator & Initiator",
+            "launch-closing": "Our Roots, Our Relationships, Our Heritage — Forever.",
+            "launch-button": "Enter Our Heritage"
+        }
+    };
+
+    for (const id in translations[lang]) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.innerHTML = translations[lang][id];
+        }
+    }
+}
+</script>
 </body>
 </html>
