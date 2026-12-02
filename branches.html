@@ -4,6 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kotecha Family Heritage – Family Branches</title>
+  <style>
+  .search-box{
+  background:#fff;
+  border:2px solid #c7a45a;
+  border-radius:12px;
+  padding:18px;
+  margin:15px 0;
+  text-align:center;
+}
+.search-box input{
+  width:70%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+.search-box button{
+  margin:6px;
+}
+.search-results{
+  margin-top:15px;
+  text-align:left;
+}
+.search-result{
+  background:#f4f8f4;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #dce7de;
+}
 <style>
 :root{--green:#123f2b;--green2:#1d5b3c;--green3:#eaf3ed;--gold:#c7a45a;--ink:#17251c}
 *{box-sizing:border-box}body{margin:0;background:#f3f7f3;color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
@@ -41,6 +71,20 @@ button:hover{background:#0e3926}.toggle{margin-top:12px}.subsection{display:none
 <body>
 <header><h1>Kotecha Family Heritage – Family Branches</h1></header>
 <main>
+  <section class="search-box">
+  <h2>Search by Name</h2>
+
+  <input
+    type="text"
+    id="nameSearch"
+    placeholder="Enter Family Member Name">
+
+  <button type="button" id="searchButton">
+    Search by Name
+  </button>
+
+  <div id="searchResults" class="search-results"></div>
+</section>
   <section class="card root">
     <div class="kicker">मूल पूर्वज (Main Root)</div>
     <h2>परम आदरणीय श्री रघुनाथ मलजी कोटेचा</h2>
@@ -156,6 +200,41 @@ document.getElementById("openMain").addEventListener("click",function(){
   this.textContent=opening?"शाखाएँ बंद करें":"शाखाएँ खोलें";
   if(opening && !panel.dataset.loaded){render();panel.dataset.loaded="1";}
 });
+  function searchFamilyByName(){
+  const query = document.getElementById("nameSearch")
+    .value.trim().toLowerCase();
+
+  const results = document.getElementById("searchResults");
+
+  if(!query){
+    results.innerHTML = "<p>कृपया नाम लिखें।</p>";
+    return;
+  }
+
+  const matches = MEMBERS.filter(m =>
+    fullName(m).toLowerCase().includes(query)
+  );
+
+  if(matches.length === 0){
+    results.innerHTML = "<p>कोई सदस्य नहीं मिला।</p>";
+    return;
+  }
+
+  results.innerHTML = `
+    <h3>Search Results (${matches.length})</h3>
+    ${matches.map(m => `
+      <div class="search-result">
+        ${memberCard(m)}
+      </div>
+    `).join("")}
+  `;
+}
+
+document.getElementById("searchButton")
+  .addEventListener("click", searchFamilyByName);
+
+document.getElementById("nameSearch")
+  .addEventListener("input", searchFamilyByName);
 </script>
   <a href="index.html" style="
 display:inline-block;
