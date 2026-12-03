@@ -167,7 +167,7 @@ footer {
 
 <div id="heritageLanding" style="text-align:center;">
 
-    <img src="family-tree-card.png"
+    <img onclick="showSearchButton()" src="family-tree-card.png"
          alt="Kotecha Family Tree"
          style="
          width:100%;
@@ -180,7 +180,7 @@ footer {
 
     <br>
 
-    <button onclick="openDynamicTree()"
+   <button id="searchFamilyButton" onclick="openDynamicTree()" style="display:none;"
        style="
        background:#245b32;
        color:white;
@@ -1020,7 +1020,10 @@ async function openDynamicTree() {
 
     await loadMembers();
 }
-
+// SHOW SEARCH BUTTON ON CARD CLICK
+function showSearchButton() {
+    document.getElementById("searchFamilyButton").style.display = "inline-block";
+}
 // END NEW FAMILY TREE CODE
 </script>
 
