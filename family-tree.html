@@ -163,7 +163,40 @@ footer {
 </nav>
 
 <main>
+<!-- KOTECHA FAMILY HERITAGE TREE CARD -->
 
+<div id="heritageLanding" style="text-align:center;">
+
+    <img src="family-tree-card.png"
+         alt="Kotecha Family Tree"
+         style="
+         width:100%;
+         max-width:1100px;
+         height:auto;
+         border-radius:12px;
+         display:block;
+         margin:auto;
+         ">
+
+    <br>
+
+    <button onclick="openDynamicTree()"
+       style="
+       background:#245b32;
+       color:white;
+       padding:15px 35px;
+       font-size:20px;
+       font-weight:bold;
+       border-radius:10px;
+       border:none;
+       cursor:pointer;
+       ">
+       Search Family Members
+    </button>
+
+</div>
+
+<!-- END FAMILY HERITAGE TREE CARD -->
 <h2>Our Family Tree</h2>
 
 <p style="text-align:center">
@@ -965,7 +998,30 @@ addMemberButton.onclick = addNewMember;
 
 document.body.prepend(addMemberButton);
 
-// END ADD NEW FAMILY MEMBER    
+// END ADD NEW FAMILY MEMBER 
+    // INITIAL FAMILY TREE DISPLAY
+
+document.querySelector("main h2").style.display = "none";
+document.querySelector("main > p").style.display = "none";
+
+document.getElementById("status").style.display = "none";
+document.getElementById("treeArea").style.display = "none";
+
+// OPEN OLD DYNAMIC FAMILY TREE
+
+async function openDynamicTree() {
+
+    document.getElementById("heritageLanding").style.display = "none";
+
+    document.querySelector("main h2").style.display = "block";
+    document.querySelector("main > p").style.display = "block";
+
+    document.getElementById("status").style.display = "block";
+
+    await loadMembers();
+}
+
+// END NEW FAMILY TREE CODE
 </script>
 
 </body>
