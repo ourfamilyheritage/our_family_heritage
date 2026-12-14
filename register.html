@@ -107,6 +107,10 @@ footer { background:var(--green); color:white; text-align:center; padding:18px; 
           <input type="radio" name="relationship" value="daughter_child">
           <span><strong>Kotecha परिवार की बेटी के बच्चे</strong><span>Grandson / Granddaughter through a Kotecha daughter</span></span>
         </label>
+        <label class="choice">
+          <input type="radio" name="relationship" value="daughter_child_in_law">
+          <span><strong>Kotecha परिवार की बेटी के बच्चों के बहू / दामाद</strong><span>Spouse of a grandson / granddaughter through a Kotecha daughter</span></span>
+        </label>
       </div>
       <div class="buttons">
         <button class="secondary" type="button" data-back="1">BACK</button>
@@ -203,6 +207,17 @@ const fieldDefinitions = {
       ['motherName', 'माता का नाम – Kotecha परिवार की बेटी (Mother’s Name)', true],
       ['maternalGrandfather', 'नानाजी का नाम (Maternal Grandfather)', true],
       ['maternalGrandmother', 'नानीजी का नाम (Maternal Grandmother)', false]
+    ]
+  }
+,
+  daughter_child_in_law: {
+    title: 'Kotecha परिवार की बेटी के बच्चों के बहू / दामाद',
+    fields: [
+      ['spouseName', 'पति / पत्नी का नाम (Spouse)', true],
+      ['fatherInLaw', 'ससुर का नाम (Father-in-law)', true],
+      ['motherInLaw', 'सास का नाम (Mother-in-law)', false],
+      ['maternalGrandfatherInLaw', 'नाना ससुर का नाम (Maternal Grandfather-in-law)', true],
+      ['maternalGrandmotherInLaw', 'नानी सास का नाम (Maternal Grandmother-in-law)', false]
     ]
   }
 };
