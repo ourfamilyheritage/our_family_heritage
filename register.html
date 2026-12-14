@@ -1,238 +1,243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#356b42">
 <title>Member Registration | Kotecha Family Heritage</title>
-
 <style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    background: #f8f5ed;
-    color: #333;
+:root {
+  --green:#356b42; --dark:#244d30; --gold:#b58a36;
+  --cream:#f8f5ed; --ink:#263329; --muted:#66736a; --line:#dce5dc;
 }
-
-header {
-    background: #356b42;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-nav {
-    background: #244d30;
-    padding: 15px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-}
-
-main {
-    max-width: 550px;
-    margin: 40px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 10px;
-}
-
-h2 {
-    color: #356b42;
-    text-align: center;
-}
-
-label {
-    display: block;
-    margin-top: 15px;
-}
-
-input {
-    width: 95%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-button {
-    background: #356b42;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 20px;
-}
-
-#message {
-    margin-top: 20px;
-    text-align: center;
-    font-weight: bold;
-}
-
-footer {
-    background: #356b42;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial, sans-serif; background:var(--cream); color:var(--ink); }
+header { background:var(--green); color:white; text-align:center; padding:24px 14px; }
+header h1 { margin:0 0 7px; font-size:clamp(22px,5vw,30px); }
+header p { margin:0; font-size:14px; }
+nav { background:var(--dark); padding:12px 8px; text-align:center; }
+nav a { color:white; text-decoration:none; margin:0 9px; font-size:14px; }
+main { width:min(100% - 24px,620px); margin:25px auto; padding:clamp(18px,4vw,30px); background:white; border-radius:16px; box-shadow:0 5px 22px #18351f12; }
+h2 { text-align:center; color:var(--green); margin:0 0 8px; }
+.intro { text-align:center; color:var(--muted); line-height:1.5; margin:0 0 22px; }
+.progress { display:flex; gap:7px; margin:0 0 24px; }
+.progress span { height:6px; flex:1; background:#e7ece7; border-radius:10px; }
+.progress span.active { background:var(--gold); }
+.step-label { text-align:center; color:var(--muted); font-size:13px; margin-bottom:18px; }
+.field { margin:16px 0; }
+label, .group-label { display:block; font-weight:700; margin-bottom:8px; }
+input, select { width:100%; min-height:48px; padding:12px 13px; border:1px solid #cbd6cc; border-radius:9px; font-size:16px; background:white; color:var(--ink); }
+input:focus, select:focus { outline:2px solid #9cbd9f; border-color:var(--green); }
+small.hint { display:block; color:var(--muted); margin-top:6px; line-height:1.4; }
+.required { color:#b3261e; }
+.choice-list { display:grid; gap:12px; }
+.choice { display:flex; align-items:flex-start; gap:12px; padding:15px; border:1px solid var(--line); border-radius:11px; cursor:pointer; }
+.choice:has(input:checked) { border:2px solid var(--green); background:#f3f8f2; padding:14px; }
+.choice input { width:20px; min-height:20px; margin:2px 0 0; accent-color:var(--green); }
+.choice strong { display:block; margin-bottom:4px; }
+.choice span { color:var(--muted); font-size:13px; line-height:1.4; }
+.buttons { display:flex; gap:12px; margin-top:24px; }
+button { border:0; border-radius:9px; padding:14px 18px; font-size:16px; font-weight:700; cursor:pointer; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+.primary { background:var(--green); color:white; flex:1; }
+.secondary { background:#edf2ed; color:var(--dark); min-width:105px; }
+.note { background:#fff8e8; border-left:4px solid var(--gold); padding:12px; border-radius:7px; font-size:13px; line-height:1.5; margin-top:18px; }
+#message { margin-top:18px; padding:12px; border-radius:8px; display:none; line-height:1.5; }
+#message.info { display:block; background:#eef5ee; color:var(--dark); }
+.hidden { display:none !important; }
+footer { background:var(--green); color:white; text-align:center; padding:18px; margin-top:30px; font-size:13px; }
+@media(max-width:420px) { nav a { margin:0 5px; font-size:12px; } .buttons { flex-direction:column-reverse; } .secondary { width:100%; } }
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>Kotecha Family Heritage</h1>
-<p>Preserving Our Past, Connecting Our Future</p>
+  <h1>Kotecha Family Heritage</h1>
+  <p>Preserving Our Past, Connecting Our Future</p>
 </header>
-
 <nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="history.html">History</a>
-<a href="family-tree.html">Family Tree</a>
-<a href="login.html">Login</a>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="history.html">History</a>
+  <a href="family-tree.html">Family Tree</a>
+  <a href="login.html">Login</a>
 </nav>
 
 <main>
+  <h2>Member Registration</h2>
+  <p class="intro">हमारे परिवार से जुड़ने के लिए नीचे दी गई जानकारी भरें।</p>
+  <div class="progress" aria-label="Registration progress">
+    <span class="active" id="bar1"></span><span id="bar2"></span><span id="bar3"></span>
+  </div>
+  <div class="step-label" id="stepLabel">Step 1 of 3 – आपकी जानकारी</div>
 
-<h2>Member Registration</h2>
+  <form id="registrationForm">
+    <section id="step1">
+      <div class="field">
+        <label for="fullName">पूरा नाम (Full Name) <b class="required">*</b></label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="अपना पूरा नाम लिखें" required>
+      </div>
+      <div class="field">
+        <label for="mobile">मोबाइल नंबर (Mobile Number) <b class="required">*</b></label>
+        <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 अंकों का मोबाइल नंबर" required>
+        <small class="hint">भारत का 10 अंकों का मोबाइल नंबर लिखें।</small>
+      </div>
+      <div class="field">
+        <span class="group-label">Gender <b class="required">*</b></span>
+        <select id="gender" name="gender" required>
+          <option value="">Gender चुनें</option>
+          <option value="Male">Male / पुरुष</option>
+          <option value="Female">Female / महिला</option>
+        </select>
+      </div>
+      <div class="buttons"><button class="primary" type="button" id="toStep2">NEXT</button></div>
+    </section>
 
-<p>Register using your existing Family ID.</p>
+    <section id="step2" class="hidden">
+      <p class="group-label">आपका हमारे परिवार से क्या संबंध है? <b class="required">*</b></p>
+      <div class="choice-list">
+        <label class="choice">
+          <input type="radio" name="relationship" value="kotecha_child" required>
+          <span><strong>Kotecha परिवार के बेटा / बेटी</strong><span>Son / Daughter of a Kotecha family</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="relationship" value="in_law">
+          <span><strong>Kotecha परिवार के दामाद / बहू</strong><span>Son-in-law / Daughter-in-law</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="relationship" value="daughter_child">
+          <span><strong>Kotecha परिवार की बेटी के बच्चे</strong><span>Grandson / Granddaughter through a Kotecha daughter</span></span>
+        </label>
+      </div>
+      <div class="buttons">
+        <button class="secondary" type="button" data-back="1">BACK</button>
+        <button class="primary" type="button" id="toStep3">NEXT</button>
+      </div>
+    </section>
 
-<form id="registerForm">
-
-<label>Branch Code</label>
-<input type="text"
-id="branchCode"
-placeholder="Enter your Branch Code"
-required>
-
-<label>Family ID</label>
-<input type="text"
-id="familyId"
-placeholder="Example: OFH000709"
-required>
-
-<label>Email Address</label>
-<input type="email"
-id="email"
-placeholder="Enter your email"
-required>
-
-<label>Create Password</label>
-<input type="password"
-id="password"
-placeholder="Minimum 8 characters"
-minlength="8"
-required>
-
-<label>Confirm Password</label>
-<input type="password"
-id="confirmPassword"
-placeholder="Confirm your password"
-required>
-
-<button type="submit">Submit Registration</button>
-
-</form>
-
-<div id="message"></div>
-
+    <section id="step3" class="hidden">
+      <h3 id="relationshipHeading" style="color:var(--green);margin-top:0">पारिवारिक जानकारी</h3>
+      <div id="relationshipFields"></div>
+      <div class="note">जिस जानकारी के आगे * है, वह भरना आवश्यक है। अन्य जानकारी उपलब्ध हो तो भरें। सही नाम लिखें ताकि Admin परिवार के रिकॉर्ड से मिलान कर सके।</div>
+      <div class="buttons">
+        <button class="secondary" type="button" data-back="2">BACK</button>
+        <button class="primary" type="submit">Submit Registration</button>
+      </div>
+    </section>
+  </form>
+  <div id="message" role="status" aria-live="polite"></div>
 </main>
 
-<footer>
-<p>© Kotecha Family Heritage</p>
-</footer>
+<footer>© Kotecha Family Heritage</footer>
 
 <script>
+const form = document.getElementById('registrationForm');
+const sections = [null, document.getElementById('step1'), document.getElementById('step2'), document.getElementById('step3')];
+const stepLabel = document.getElementById('stepLabel');
+const bars = [null, document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
+const message = document.getElementById('message');
+let currentStep = 1;
 
-const API_URL =
-"https://round-firefly-5085.disha0806.workers.dev/api/register";
+function showStep(step) {
+  currentStep = step;
+  for (let i = 1; i <= 3; i++) {
+    sections[i].classList.toggle('hidden', i !== step);
+    bars[i].classList.toggle('active', i <= step);
+  }
+  stepLabel.textContent = `Step ${step} of 3 – ${['', 'आपकी जानकारी', 'पारिवारिक संबंध', 'पारिवारिक जानकारी'][step]}`;
+  message.className = '';
+  message.textContent = '';
+  message.style.display = 'none';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
 
-document.getElementById("registerForm")
-.addEventListener("submit", async function(e) {
-
-    e.preventDefault();
-
-    const branch_code =
-    document.getElementById("branchCode").value.trim().toUpperCase();
-
-    const family_id =
-    document.getElementById("familyId").value.trim();
-
-    const email =
-    document.getElementById("email").value.trim();
-
-    const password =
-    document.getElementById("password").value;
-
-    const confirmPassword =
-    document.getElementById("confirmPassword").value;
-
-    const message =
-    document.getElementById("message");
-
-    if (password !== confirmPassword) {
-        message.style.color = "red";
-        message.textContent = "Passwords do not match.";
-        return;
+function validateSection(section) {
+  const fields = [...section.querySelectorAll('input, select')];
+  for (const field of fields) {
+    if (!field.checkValidity()) {
+      field.reportValidity();
+      return false;
     }
+  }
+  return true;
+}
 
-    message.style.color = "black";
-    message.textContent = "Please wait... Registration in progress.";
-
-    try {
-
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                family_id,
-                branch_code,
-                email,
-                password
-            })
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-
-            message.style.color = "green";
-
-            message.innerHTML =
-            "Registration Successful! You can now Login.<br><br>" +
-            '<a href="login.html">Go to Login</a>';
-
-            document.getElementById("registerForm").reset();
-
-        } else {
-
-            message.style.color = "red";
-            message.textContent = result.message;
-
-        }
-
-    } catch (error) {
-
-        message.style.color = "red";
-        message.textContent =
-        "Connection error. Please try again.";
-
-    }
-
+document.getElementById('toStep2').addEventListener('click', () => {
+  if (validateSection(sections[1])) showStep(2);
+});
+document.getElementById('toStep3').addEventListener('click', () => {
+  if (!form.querySelector('input[name="relationship"]:checked')) {
+    alert('कृपया परिवार से अपना संबंध चुनें।');
+    return;
+  }
+  buildRelationshipFields();
+  showStep(3);
+});
+document.querySelectorAll('[data-back]').forEach(button => {
+  button.addEventListener('click', () => showStep(Number(button.dataset.back)));
 });
 
-</script>
+const fieldDefinitions = {
+  kotecha_child: {
+    title: 'Kotecha परिवार के बेटा / बेटी',
+    fields: [
+      ['fatherName', 'पिता का नाम (Father’s Name)', true],
+      ['motherName', 'माता का नाम (Mother’s Name)', true],
+      ['grandfatherName', 'दादाजी का नाम (Paternal Grandfather)', true],
+      ['grandmotherName', 'दादीजी का नाम (Paternal Grandmother)', false]
+    ]
+  },
+  in_law: {
+    title: 'Kotecha परिवार के दामाद / बहू',
+    fields: [
+      ['spouseName', 'पति / पत्नी का नाम (Spouse)', true],
+      ['fatherInLaw', 'ससुर का नाम (Father-in-law)', true],
+      ['motherInLaw', 'सास का नाम (Mother-in-law)', false],
+      ['grandfatherInLaw', 'दादाजी ससुर का नाम (Grandfather-in-law)', true],
+      ['grandmotherInLaw', 'दादीजी सास का नाम (Grandmother-in-law)', false]
+    ]
+  },
+  daughter_child: {
+    title: 'Kotecha परिवार की बेटी के बच्चे',
+    fields: [
+      ['fatherName', 'पिता का नाम (Father’s Name)', true],
+      ['motherName', 'माता का नाम – Kotecha परिवार की बेटी (Mother’s Name)', true],
+      ['maternalGrandfather', 'नानाजी का नाम (Maternal Grandfather)', true],
+      ['maternalGrandmother', 'नानीजी का नाम (Maternal Grandmother)', false]
+    ]
+  }
+};
 
+function buildRelationshipFields() {
+  const selected = form.querySelector('input[name="relationship"]:checked').value;
+  const config = fieldDefinitions[selected];
+  document.getElementById('relationshipHeading').textContent = config.title;
+  const container = document.getElementById('relationshipFields');
+  container.innerHTML = '';
+  config.fields.forEach(([id, label, required]) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'field';
+    const lab = document.createElement('label');
+    lab.htmlFor = id;
+    lab.innerHTML = `${label} ${required ? '<b class="required">*</b>' : '<small class="hint">(Optional)</small>'}`;
+    const input = document.createElement('input');
+    input.id = id;
+    input.name = id;
+    input.type = 'text';
+    input.placeholder = 'पूरा नाम लिखें';
+    input.autocomplete = 'off';
+    input.required = required;
+    wrapper.append(lab, input);
+    container.appendChild(wrapper);
+  });
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!validateSection(sections[3])) return;
+  message.className = 'info';
+  message.style.display = 'block';
+  message.textContent = 'फॉर्म का डिजाइन और जानकारी भरने की जाँच सफल है। अभी यह केवल प्रारंभिक पेज है—Database, Family ID मिलान और वास्तविक Registration API अभी इससे नहीं जुड़े हैं। इसलिए आपकी जानकारी अभी सेव नहीं हुई है।';
+});
+</script>
 </body>
 </html>
