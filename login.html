@@ -71,13 +71,14 @@ padding: 20px;
 
 <form id="loginForm">
 
-    <label>Email Address</label><br>
-    <input type="email" id="email" required
-    placeholder="Enter your email"><br><br>
+  <label>Full Name</label><br>
+<input type="text" id="name" required
+placeholder="Enter your full name"><br><br>
 
-    <label>Password</label><br>
-    <input type="password" id="password" required
-    placeholder="Enter your password"><br><br>
+<label>Mobile Number</label><br>
+<input type="tel" id="mobile" maxlength="10"
+inputmode="numeric" required
+placeholder="Enter your mobile number"><br><br>
 <label>
     <input type="checkbox" id="rememberMe" name="remember_me">
     Remember Me
@@ -105,8 +106,8 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
                     "Content-Type": "application/json"
                 },
               body: JSON.stringify({
-                    email: document.getElementById("email").value.trim().toLowerCase(),
-                    password: document.getElementById("password").value,
+                   name: document.getElementById("name").value.trim(),
+mobile: document.getElementById("mobile").value.trim(),
                     remember_me: document.getElementById("rememberMe").checked
                 })
             }
@@ -116,7 +117,8 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
         if (data.success) {
             localStorage.setItem("token", data.token);
-            
+           localStorage.setItem("family_id", data.family_id || "");
+localStorage.setItem("role", data.role || "member"); 
             message.innerText = "Login Successful!";setTimeout(() => {
     window.location.href = "family-tree.html";
 }, 1000);
