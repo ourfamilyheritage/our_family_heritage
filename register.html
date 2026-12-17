@@ -142,8 +142,8 @@ const stepLabel = document.getElementById('stepLabel');
 const bars = [null, document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
 const message = document.getElementById('message');
 let members = [];
+
 let memberNames = [];
-let selectedMember = null;
 
 fetch(MEMBERS_API)
 .then(response => response.json())
@@ -153,6 +153,18 @@ fetch(MEMBERS_API)
     memberNames = members
         .map(member => member.Member_Name)
         .filter(Boolean);
+
+    const nameList = document.getElementById('memberNameSuggestions');
+
+    nameList.innerHTML = '';
+
+    members.forEach(member => {
+        if (!member.Member_Name) return;
+
+        const option = document.createElement('option');
+        option.value = member.Member_Name;
+        nameList.appendChild(option);
+    });
 })
 .catch(error => console.error(error));
 function showStep(step) {
