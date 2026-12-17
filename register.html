@@ -74,7 +74,8 @@ footer { background:var(--green); color:white; text-align:center; padding:18px; 
     <section id="step1">
       <div class="field">
         <label for="fullName">पूरा नाम (Full Name) <b class="required">*</b></label>
-        <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="अपना पूरा नाम लिखें" required>
+        <input id="fullName" name="fullName" type="text" list="memberNameSuggestions" autocomplete="name" placeholder="अपना नाम चुनें या लिखें" required>
+<datalist id="memberNameSuggestions"></datalist>
       </div>
       <div class="field">
         <label for="mobile">मोबाइल नंबर (Mobile Number) <b class="required">*</b></label>
@@ -140,13 +141,16 @@ const sections = [null, document.getElementById('step1'), document.getElementByI
 const stepLabel = document.getElementById('stepLabel');
 const bars = [null, document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
 const message = document.getElementById('message');
-let currentStep = 1;
+let members = [];
 let memberNames = [];
+let selectedMember = null;
 
 fetch(MEMBERS_API)
 .then(response => response.json())
 .then(data => {
-    memberNames = (data.members || [])
+    members = data.members || [];
+
+    memberNames = members
         .map(member => member.Member_Name)
         .filter(Boolean);
 })
