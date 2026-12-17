@@ -294,13 +294,16 @@ form.addEventListener('submit', async event => {
   message.className = 'info';
   message.style.display = 'block';
   message.textContent = 'Registration हो रहा है। कृपया प्रतीक्षा करें...';
-
-  const data = {
+const selectedMember = members.find(
+    member => member.Member_Name === document.getElementById('fullName').value.trim()
+);
+ const data = {
     fullName: document.getElementById('fullName').value.trim(),
     mobile: document.getElementById('mobile').value.trim(),
     gender: document.getElementById('gender').value,
-    relationship: form.querySelector('input[name="relationship"]:checked').value
-  };
+    relationship: form.querySelector('input[name="relationship"]:checked').value,
+    family_id: selectedMember ? selectedMember.Family_ID : null
+};
 
   sections[3].querySelectorAll('input').forEach(input => {
     data[input.name] = input.value.trim();
