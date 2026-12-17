@@ -135,12 +135,22 @@ footer { background:var(--green); color:white; text-align:center; padding:18px; 
 
 <script>
 const form = document.getElementById('registrationForm');
+  const MEMBERS_API = 'https://round-firefly-5085.disha0806.workers.dev/api/public-members';
 const sections = [null, document.getElementById('step1'), document.getElementById('step2'), document.getElementById('step3')];
 const stepLabel = document.getElementById('stepLabel');
 const bars = [null, document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
 const message = document.getElementById('message');
 let currentStep = 1;
+let memberNames = [];
 
+fetch(MEMBERS_API)
+.then(response => response.json())
+.then(data => {
+    memberNames = (data.members || [])
+        .map(member => member.Member_Name)
+        .filter(Boolean);
+})
+.catch(error => console.error(error));
 function showStep(step) {
   currentStep = step;
   for (let i = 1; i <= 3; i++) {
@@ -240,6 +250,18 @@ function buildRelationshipFields() {
     input.type = 'text';
     input.placeholder = 'पूरा नाम लिखें';
     input.autocomplete = 'off';
+    const datalist = document.createElement('datalist');
+datalist.id = id + 'Suggestions';
+
+input.setAttribute('list', datalist.id);
+
+memberNames.forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    datalist.appendChild(option);
+});
+
+wrapper.appendChild(datalist);
     input.required = required;
     wrapper.append(lab, input);
     container.appendChild(wrapper);
