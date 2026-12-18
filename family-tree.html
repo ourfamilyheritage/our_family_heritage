@@ -512,6 +512,10 @@ function showDetails(member) {
         });
 
     }
+    if (
+    localStorage.getItem("family_id") === "OFH000709" &&
+    localStorage.getItem("role") === "admin"
+) {
     const adminEditButton = document.createElement("button");
 
 adminEditButton.textContent = "Admin Edit Profile";
@@ -519,8 +523,14 @@ adminEditButton.textContent = "Admin Edit Profile";
 adminEditButton.onclick = () => editFamilyMember(member);
 
 adminEditButton.style.margin = "10px";
-
-details.appendChild(adminEditButton);
+const correctionButton = document.createElement("button");
+correctionButton.textContent = "Admin ID Correction";
+correctionButton.style.margin = "10px";
+correctionButton.onclick = () => {
+    window.location.href = "admin-correction.html";
+};
+details.appendChild(correctionButton);
+details.appendChild(adminEditButton);}
 const editorButton = document.createElement("button");
 
 editorButton.textContent = "Manage Editor Access";
