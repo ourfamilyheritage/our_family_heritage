@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFH Admin ID Correction</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6ed;margin:0;padding:18px;color:#203528}
+main{max-width:850px;margin:auto;background:#fff;padding:22px;border-radius:14px;box-shadow:0 3px 18px #0001}
+h1{color:#20543b;margin-top:0}label{display:block;margin:16px 0 6px;font-weight:bold}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #aab8aa;border-radius:7px;font-size:16px}
+button{padding:12px 18px;border:0;border-radius:7px;background:#236344;color:white;font-weight:bold;font-size:16px;margin:14px 8px 6px 0;cursor:pointer}
+button.danger{background:#9a3028}button:disabled{opacity:.5}
+.note{background:#fff6db;padding:12px;border-radius:8px;line-height:1.5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3ef;padding:14px;border-radius:8px;max-height:420px;overflow:auto}
+#status{font-weight:bold;margin:12px 0}.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Kotecha Family Heritage – Admin ID Correction</h1>
+<p class="note">यह पेज केवल Admin Family ID OFH000709 के लिए है। पहले दोनों IDs की जानकारी देखें। Merge करने पर नई duplicate ID हटेगी और उसके references पुरानी ID पर भेजे जाएँगे। Merge को वापस करने का automatic विकल्प नहीं है; पहले database backup अवश्य रखें।</p>
+<div id="loginBox">
+<label>Family Tree में login करने के बाद यही पेज खोलें</label>
+<p>यह पेज आपके मौजूदा login token का उपयोग करता है।</p>
+</div>
+<label>पुरानी सही Family ID (जिसे रखना है)</label>
+<input id="oldId" placeholder="उदाहरण: OFH000123">
+<label>नई Duplicate Family ID (जिसे हटाना है)</label>
+<input id="newId" placeholder="उदाहरण: OFH000856">
+<label>Branch Code (वैकल्पिक; खाली छोड़ने पर पुरानी ID का Branch Code रहेगा)</label>
+<input id="branchCode" placeholder="उदाहरण: B001">
+<button id="inspectBtn">पहले दोनों IDs जाँचें</button>
+<div id="previewBox" class="hidden">
+<h3>जाँच का परिणाम</h3><pre id="preview"></pre>
+<button id="mergeBtn" class="danger" disabled>Merge करें</button>
+</div>
+<div id="status" role="status"></div>
+</main>
+<script>
+const API = "https://ofh-admin-correction.YOUR_SUBDOMAIN.workers.dev";
+const token = localStorage.getItem("token") || "";
+const familyId = localStorage.getItem("family_id") || "";
+let previewReady = false;
+const $ = id => document.getElementById(id);
+function status(msg){$("status").textContent=msg;}
+async function api(path, options={}){
+  if(!token) throw new Error("पहले Family Tree में Admin के रूप में login कीजिए।");
+  const res=await fetch(API+path,{...options,headers:{
+    "Content-Type":"application/json","Authorization":"Bearer "+token,...(options.headers||{})
+  }});
+  const data=await res.json().catch(()=>({success:false,message:"Invalid server response"}));
+  if(!res.ok||!data.success) throw new Error(data.message||"Request failed");
+  return data;
+}
+if(familyId!=="OFH000709"){status("यह सुविधा केवल Admin OFH000709 के लिए है।");$("inspectBtn").disabled=true;}
+$("inspectBtn").addEventListener("click",async()=>{
+  try{
+    previewReady=false;$("mergeBtn").disabled=true;
+    const oldId=$("oldId").value.trim(),newId=$("newId").value.trim();
+    if(!oldId||!newId||oldId===newId) throw new Error("दो अलग Family IDs भरें।");
+    status("जानकारी जाँची जा रही है…");
+    const data=await api("/api/admin-correction/preview",{method:"POST",body:JSON.stringify({
+      old_family_id:oldId,new_family_id:newId,branch_code:$("branchCode").value.trim()
+    })});
+    $("preview").textContent=JSON.stringify(data,null,2);
+    $("previewBox").classList.remove("hidden");
+    previewReady=data.can_merge===true;
+    $("mergeBtn").disabled=!previewReady;
+    status(previewReady?"Preview तैयार है। जानकारी सही होने पर Merge करें।":"Merge अभी रोका गया है। ऊपर warning पढ़ें।");
+  }catch(e){status(e.message);}
+});
+$("mergeBtn").addEventListener("click",async()=>{
+  if(!previewReady)return;
+  const oldId=$("oldId").value.trim(),newId=$("newId").value.trim();
+  const typed=prompt(`अंतिम पुष्टि के लिए ठीक यही लिखें:\nMERGE ${newId} INTO ${oldId}`);
+  if(typed!==`MERGE ${newId} INTO ${oldId}`){status("Merge रद्द किया गया।");return;}
+  try{
+    $("mergeBtn").disabled=true;status("Merge चल रहा है… कृपया पेज बंद न करें।");
+    const data=await api("/api/admin-correction/merge",{method:"POST",body:JSON.stringify({
+      old_family_id:oldId,new_family_id:newId,branch_code:$("branchCode").value.trim(),confirm_text:typed
+    })});
+    $("preview").textContent=JSON.stringify(data,null,2);
+    status(data.message||"Merge पूरा हुआ।");
+  }catch(e){status(e.message);$("mergeBtn").disabled=false;}
+});
+</script>
+</body></html>
